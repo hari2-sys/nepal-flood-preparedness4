@@ -534,9 +534,9 @@
     roadClosuresEyebrow: 'OFFICIAL ROAD CLOSURES',
     roadClosuresTitle: 'Reported highway closures',
     roadClosuresIntro: 'Recent explicit closures from DoR NAVIGATE, with BIPAD highway reports as a live fallback.',
-    roadClosuresRefresh: 'Refresh road reports',
+    roadClosuresSource: 'Open DoR NAVIGATE portal',
     roadClosuresLoading: 'Checking official road reports…',
-    roadClosuresUnavailable: 'DoR NAVIGATE and BIPAD road reports could not be loaded. Try refreshing; no data does not mean roads are open.',
+    roadClosuresUnavailable: 'Road reports are unavailable right now. No data does not mean roads are open; consult local authorities.',
     roadClosuresEmpty: 'No recent, confirmed closed-road reports were returned for {district}. This does not mean roads are open.',
     roadClosureClosed: 'Reported closed',
     roadClosureDistrict: 'District',
@@ -554,9 +554,9 @@
     roadClosuresEyebrow: 'आधिकारिक सडक बन्द',
     roadClosuresTitle: 'बन्द भएको जनाइएका राजमार्ग',
     roadClosuresIntro: 'सडक विभाग NAVIGATE का पछिल्ला बन्द प्रतिवेदन; त्यो उपलब्ध नभए BIPAD राजमार्ग स्रोत।',
-    roadClosuresRefresh: 'सडक प्रतिवेदन पुनः जाँच्नुहोस्',
+    roadClosuresSource: 'DoR NAVIGATE पोर्टल खोल्नुहोस्',
     roadClosuresLoading: 'आधिकारिक सडक प्रतिवेदन जाँच हुँदैछ…',
-    roadClosuresUnavailable: 'सडक विभाग NAVIGATE र BIPAD का प्रतिवेदन लोड हुन सकेनन्। पुनः जाँच्नुहोस्; जानकारी नआउनु सडक खुला भएको प्रमाण होइन।',
+    roadClosuresUnavailable: 'सडक प्रतिवेदन अहिले उपलब्ध छैन। जानकारी नआउनु सडक खुला भएको प्रमाण होइन; स्थानीय अधिकारीसँग बुझ्नुहोस्।',
     roadClosuresEmpty: '{district} का लागि बन्द सडकको हालसालैको पुष्टि भएको प्रतिवेदन प्राप्त भएन। यसको अर्थ सडक खुला छ भन्ने होइन।',
     roadClosureClosed: 'बन्द भएको जनाइएको',
     roadClosureDistrict: 'जिल्ला',
@@ -2418,11 +2418,9 @@
     return response.json();
   }
 
-  async function refreshRoadClosures() {
+  async function checkRoadClosures() {
     if (roadClosuresRequestInFlight) return;
     roadClosuresRequestInFlight = true;
-    const button = $('#refresh-road-closures');
-    button.disabled = true;
     renderRoadClosures();
     try {
       const data = await fetchJson(roadClosuresApiUrl);
@@ -2434,7 +2432,6 @@
     } finally {
       roadClosuresChecked = true;
       roadClosuresRequestInFlight = false;
-      button.disabled = false;
       renderRoadClosures();
     }
   }
@@ -2446,7 +2443,7 @@
     button.disabled = true;
     $('#refresh-copy').textContent = strings[language].checking;
     $('#rainfall-state span:last-child').textContent = strings[language].weatherBusy;
-    refreshRoadClosures();
+    checkRoadClosures();
     try {
       const [
         riverResult,
@@ -2560,7 +2557,6 @@
     window.setTimeout(() => districtMap && districtMap.invalidateSize(), 200);
   });
   $('#refresh-button').addEventListener('click', checkMonitoring);
-  $('#refresh-road-closures').addEventListener('click', refreshRoadClosures);
   $('#district').addEventListener('change', () => {
     const selected = $('#district').value;
     const district = canonicalDistrict(selected);
