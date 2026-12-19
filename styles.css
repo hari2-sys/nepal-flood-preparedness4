@@ -56,3 +56,539 @@ body.lang-ne{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}.lang-ne .i
 .flood-alert-section{max-width:1124px;margin:18px auto 26px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.flood-alert-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}.flood-alert-heading h2{margin:5px 0 0;font:800 24px Manrope,'Noto Sans Devanagari',sans-serif;letter-spacing:-.04em}.flood-alert-intro{margin:6px 0 0;color:var(--muted);font-size:12px}.notification-controls{display:grid;justify-items:end;gap:7px;max-width:310px}.notification-status{margin:0;color:var(--muted);font-size:10px;text-align:right}.notification-button{border:1px solid #cfe0d4;border-radius:8px;padding:9px 12px;background:#edf6ef;color:var(--green-dark);font:700 11px 'DM Sans','Noto Sans Devanagari',sans-serif;cursor:pointer}.notification-button:hover:not(:disabled){background:#dceee0}.notification-button:disabled{opacity:.65;cursor:default}.notification-button:focus-visible{outline:3px solid #8cc9b3;outline-offset:3px}.flood-alert-overview{display:flex;align-items:center;gap:12px;margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fafbf9}.flood-overall-level{flex:none;padding:6px 10px;border-radius:99px;font-size:10px;font-weight:800}.flood-overall-level.normal,.alert-level.flood-level-normal{color:#17634f;background:#e6f4eb}.flood-overall-level.watch,.alert-level.flood-level-watch{color:#426d87;background:#eaf3f8}.flood-overall-level.warning,.alert-level.flood-level-warning{color:#93571b;background:#fff1dc}.flood-overall-level.danger,.alert-level.flood-level-danger{color:#a02f2b;background:#fce8e7}.flood-overall-level.unavailable{color:#68777a;background:#edf0ee}.flood-alert-overview p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.flood-alert-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.flood-alert-columns h3{margin:0 0 8px;font:700 14px Manrope,'Noto Sans Devanagari',sans-serif}.flood-alert-list{display:grid;gap:8px}.flood-alert-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcf9}.flood-alert-card .alert-level{grid-column:1;grid-row:1}.flood-alert-copy{min-width:0}.flood-alert-copy h4{margin:0 0 4px;font:700 12px Manrope,'Noto Sans Devanagari',sans-serif;overflow-wrap:anywhere}.flood-alert-copy p{margin:3px 0;color:var(--muted);font-size:10px;line-height:1.5}.flood-alert-copy .flood-alert-reading{font-weight:700;color:var(--ink)}.flood-alert-kind,.flood-alert-recent-label{display:block;margin-top:6px;color:#52686a;font-size:9px;font-weight:700}.flood-alert-source{display:inline-block;margin-top:5px;color:var(--green-dark);font-size:9px;font-weight:700}.flood-alert-card .alert-time{font-size:9px}.flood-alert-card.is-recent{background:#f8f9f7}.flood-alert-caveat{margin:14px 0 0;color:var(--subtle);font-size:10px;line-height:1.6}.lang-ne .flood-alert-heading h2,.lang-ne .flood-alert-columns h3,.lang-ne .flood-alert-copy h4{font-family:'Noto Sans Devanagari',sans-serif;letter-spacing:0}
 @media(max-width:1200px){.flood-alert-section{margin-left:28px;margin-right:28px}}
 @media(max-width:760px){.flood-alert-section{margin:0 18px 22px;padding:17px}.flood-alert-heading{flex-direction:column;gap:13px}.flood-alert-heading h2{font-size:21px}.notification-controls{justify-items:start;max-width:none}.notification-status{text-align:left}.flood-alert-overview{align-items:flex-start;flex-direction:column;gap:7px}.flood-alert-columns{grid-template-columns:1fr;gap:14px}.flood-alert-card{grid-template-columns:auto minmax(0,1fr);gap:8px}.flood-alert-card .alert-time{grid-column:2;grid-row:1;text-align:right}.flood-alert-copy{grid-column:1/-1}.lang-ne .flood-alert-columns h3{font-size:13px}}
+
+@media (min-width: 761px) {
+  :root {
+    --muted: #52666b;
+    --subtle: #617276;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .site-header,
+  .intro-section,
+  .map-weather-grid,
+  .monitor-card,
+  .flood-alert-section,
+  .trust-strip,
+  .prepare-section,
+  .official-source,
+  .site-footer {
+    width: min(1240px, calc(100% - 56px));
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .site-header {
+    min-height: 132px;
+    height: auto;
+    padding: 18px 28px;
+  }
+
+  .brand-copy small {
+    font-size: 13px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .language-button {
+    font-size: 13px;
+  }
+
+  .intro-section {
+    margin-top: 40px;
+    margin-bottom: 32px;
+    gap: clamp(32px, 5vw, 68px);
+  }
+
+  .eyebrow {
+    font-size: 12px;
+  }
+
+  .intro-text {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .location-picker {
+    padding: 22px 24px;
+  }
+
+  .location-picker label,
+  .select-wrap select,
+  .location-picker > p {
+    font-size: 14px;
+  }
+
+  .map-weather-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(320px, .85fr);
+    gap: 22px;
+    margin-bottom: 30px;
+    align-items: start;
+  }
+
+  .map-card {
+    padding: 26px 26px 22px;
+  }
+
+  .map-card-header h2,
+  .weather-card h2 {
+    font-size: 21px;
+  }
+
+  .map-region {
+    font-size: 13px;
+  }
+
+  .map-card #district-map {
+    height: 410px;
+  }
+
+  .map-card .leaflet-control-attribution {
+    font-size: 11px;
+  }
+
+  .map-card .leaflet-popup-content,
+  .map-card .leaflet-tooltip {
+    font-size: 13px;
+  }
+
+  .map-legend {
+    gap: 14px 20px;
+  }
+
+  .legend-item,
+  .map-caveat,
+  .map-data-state,
+  .map-error,
+  .map-link {
+    font-size: 14px;
+  }
+
+  .priority-list-title {
+    font-size: 16px;
+  }
+
+  .priority-locations-list li,
+  .priority-locations-list li strong {
+    font-size: 14px;
+  }
+
+  .priority-locations-list li small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .weather-card {
+    padding: 28px 27px;
+    align-self: start;
+  }
+
+  .weather-card .eyebrow {
+    font-size: 12px;
+  }
+
+  .weather-card .weather-link {
+    margin-top: 24px;
+  }
+
+  .weather-status,
+  .weather-copy,
+  .weather-link,
+  .weather-note,
+  .rainfall-list li,
+  .rainfall-list li strong,
+  .rainfall-list li time,
+  .rainfall-list li small {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .rainfall-list li span {
+    color: var(--green-dark);
+    font-size: 14px;
+  }
+
+  .monitor-card,
+  .flood-alert-section {
+    border-radius: 18px;
+  }
+
+  .monitor-topline {
+    padding: 24px 30px 21px;
+  }
+
+  .monitor-heading h2 {
+    font-size: 21px;
+  }
+
+  .monitor-heading .eyebrow {
+    font-size: 12px;
+  }
+
+  .connection-state,
+  .bipad-state {
+    font-size: 14px;
+  }
+
+  .monitor-body {
+    padding: 24px 30px;
+    gap: 32px;
+  }
+
+  .monitor-message {
+    max-width: 780px;
+    gap: 16px;
+  }
+
+  .monitor-message h3 {
+    font-size: 17px;
+  }
+
+  .monitor-message p,
+  .refresh-note,
+  .refresh-button,
+  .monitor-message .feed-meta {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .refresh-button {
+    padding: 11px 15px;
+  }
+
+  .alert-card {
+    padding: 20px 30px;
+    grid-template-columns: auto minmax(0, 1fr) minmax(130px, auto);
+    gap: 18px;
+  }
+
+  .alert-level {
+    font-size: 12px;
+  }
+
+  .alert-copy h3,
+  .flood-alert-copy h4 {
+    font-size: 16px;
+  }
+
+  .alert-copy p,
+  .alert-source,
+  .alert-time,
+  .no-active-alerts {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .alert-time {
+    white-space: normal;
+    max-width: 190px;
+  }
+
+  .bipad-monitor-card {
+    margin-top: 22px;
+  }
+
+  .bipad-monitor-body {
+    padding: 22px 30px 28px;
+  }
+
+  .bipad-independence {
+    max-width: 320px;
+    font-size: 13px;
+  }
+
+  .bipad-caveat,
+  .bipad-feed-state,
+  .bipad-link,
+  .bipad-data-grid h3,
+  .bipad-monitor-body > section h3 {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .bipad-data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 20px 0;
+  }
+
+  .bipad-monitor-card .alert-card {
+    padding: 16px 0;
+  }
+
+  .flood-alert-section {
+    padding: 28px 30px;
+    margin-top: 22px;
+    margin-bottom: 30px;
+  }
+
+  .flood-alert-heading {
+    gap: 32px;
+  }
+
+  .flood-alert-heading h2,
+  .emergency-heading h2,
+  .hospital-heading h2,
+  .community-heading h2 {
+    font-size: 28px;
+  }
+
+  .flood-alert-intro,
+  .notification-status,
+  .flood-alert-overview p,
+  .flood-alert-copy p,
+  .flood-alert-kind,
+  .flood-alert-recent-label,
+  .flood-alert-source,
+  .flood-alert-card .alert-time,
+  .flood-alert-caveat {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .notification-controls {
+    max-width: 360px;
+  }
+
+  .notification-button {
+    font-size: 14px;
+  }
+
+  .flood-alert-overview {
+    padding: 15px 18px;
+    margin: 20px 0;
+  }
+
+  .flood-overall-level {
+    font-size: 13px;
+  }
+
+  .flood-alert-columns {
+    gap: 24px;
+  }
+
+  .flood-alert-columns h3 {
+    font-size: 17px;
+  }
+
+  .flood-alert-card {
+    grid-template-columns: auto minmax(0, 1fr) minmax(125px, auto);
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .trust-strip {
+    padding: 21px 26px;
+  }
+
+  .trust-item {
+    gap: 14px;
+    padding: 0 20px;
+  }
+
+  .trust-number,
+  .trust-item strong {
+    font-size: 14px;
+  }
+
+  .trust-item p,
+  .section-heading > p,
+  .guidance-card > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .prepare-section {
+    margin-top: 72px;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .guidance-grid {
+    gap: 20px;
+  }
+
+  .guidance-card {
+    min-height: 230px;
+    padding: 24px;
+  }
+
+  .card-step {
+    font-size: 12px !important;
+  }
+
+  .guidance-card h3 {
+    font-size: 18px;
+  }
+
+  .official-source {
+    padding: 21px 24px;
+    margin-top: 36px;
+  }
+
+  .official-source strong,
+  .official-source p,
+  .official-source > a {
+    color: #405f53;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .site-footer {
+    gap: 30px;
+    padding: 24px 0 32px;
+  }
+
+  .site-footer p,
+  .footer-note {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .emergency-heading h2,
+  .hospital-heading h2,
+  .community-heading h2 {
+    font-size: 28px;
+  }
+
+  .emergency-intro,
+  .emergency-directory-state,
+  .emergency-contact-category,
+  .emergency-contact-name-ne,
+  .emergency-contact-call,
+  .emergency-contact-verified,
+  .emergency-contact-source,
+  .emergency-note,
+  .hospital-intro,
+  .hospital-search-label,
+  .hospital-search,
+  .hospital-directory-state,
+  .hospital-card-location,
+  .hospital-card-area,
+  .hospital-contact-label,
+  .hospital-call,
+  .hospital-card-source,
+  .hospital-note,
+  .hospital-references,
+  .community-intro,
+  .community-disclaimer,
+  .community-form-grid > label,
+  .community-form-grid input,
+  .community-form-grid select,
+  .community-form-grid textarea,
+  .community-pin-picker,
+  .community-pin-button,
+  .community-consent,
+  .community-form-actions p,
+  .community-submit-button,
+  .community-reports-state,
+  .community-report-area,
+  .community-report-description,
+  .community-report-location,
+  .community-report-byline,
+  .community-report-time,
+  .community-report-note {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .emergency-contact-name,
+  .hospital-card h3 {
+    font-size: 16px;
+  }
+
+  .emergency-contact-grid,
+  .hospital-card-grid {
+    gap: 16px;
+  }
+
+  .emergency-contact-card,
+  .hospital-card {
+    padding: 19px;
+  }
+
+  .community-report-list {
+    gap: 14px;
+  }
+
+  .community-report-card h4 {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .map-weather-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .map-card #district-map {
+    height: 360px;
+  }
+
+  .weather-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+  }
+
+  .weather-icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .weather-card .eyebrow,
+  .weather-card h2 {
+    grid-column: 2;
+  }
+
+  .weather-status,
+  .weather-copy,
+  .weather-note,
+  .weather-link,
+  .rainfall-list {
+    grid-column: 1 / -1;
+  }
+
+  .bipad-data-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guidance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 761px) and (max-width: 840px) {
+  .site-header {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .header-actions {
+    gap: 16px;
+  }
+
+  .intro-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
