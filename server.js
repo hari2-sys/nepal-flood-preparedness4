@@ -19,8 +19,10 @@ const COMMUNITY_RATE_LIMIT = 5;
 const COMMUNITY_GLOBAL_RATE_LIMIT = 100;
 const MAX_OBSERVATION_AGE_MS = 30 * 60 * 1000;
 const MAX_ALERT_AGE_MS = 24 * 60 * 60 * 1000;
+const MAX_ROAD_CLOSURE_AGE_MS = 72 * 60 * 60 * 1000;
 const DHM_GAUGE_URL = 'https://dhm.gov.np/home/getAPIData/3';
 const BIPAD_API = 'https://bipadportal.gov.np/api/v1';
+const DOR_ROAD_CLOSURES_URL = 'https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData';
 const DISTRICT_FEATURES = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'data/nepal-districts.geojson'), 'utf8')
 ).features;
@@ -358,6 +360,16 @@ function dateOrNull(value) {
   return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null;
 }
 
+function dateOrNullNepalTime(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const normalized = value.trim().replace(' ', 'T');
+  const zoned = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(normalized)
+    ? normalized
+    : `${normalized}+05:45`;
+  const timestamp = Date.parse(zoned);
+  return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null;
+}
+
 function rowsFrom(payload) {
   if (Array.isArray(payload)) return payload;
   if (payload && Array.isArray(payload.results)) return payload.results;
@@ -634,6 +646,52 @@ function normalizeRainfallStations(payload, now = Date.now()) {
   });
 }
 
+function normalizeDorRoadClosures(payload, now = Date.now()) {
+  if (!payload || !Array.isArray(payload.data)) {
+    throw new Error('DOR road-closure response did not contain a data list');
+  }
+
+  return payload.data.flatMap((record) => {
+    if (!record || typeof record !== 'object') return [];
+    if (textValue(record.closure_type).toLocaleUpperCase() !== 'CLOSED') return [];
+
+    const endValue = record.date_roadblock_end;
+    const endText = typeof endValue === 'string' ? endValue.trim() : '';
+    const endedAt = dateOrNullNepalTime(endText);
+    const endIsUnset = endValue === null || endValue === undefined ||
+      (typeof endValue === 'string' &&
+        (!endText || /^0000-00-00(?:[ T].*)?$/.test(endText)));
+    if (endedAt || !endIsUnset) return [];
+
+    const reportedAt = [
+      dateOrNullNepalTime(record.date_roadblock_start),
+      dateOrNullNepalTime(record.date_created)
+    ].filter(Boolean).sort((left, right) => Date.parse(right) - Date.parse(left))[0] || null;
+    const age = reportedAt ? now - Date.parse(reportedAt) : Infinity;
+    if (age < 0 || age > MAX_ROAD_CLOSURE_AGE_MS) return [];
+
+    const roadName = textValue(record.road_name);
+    const location = textValue(record.location);
+    const roadReference = textValue(record.road_refno ?? record.link_code);
+    if (!roadName && !location && !roadReference) return [];
+
+    const rawDistrict = textValue(record.district).replace(/\s+district$/i, '').trim();
+    const district = districtNamesByKey.get(districtKey(rawDistrict)) || rawDistrict;
+    const estimatedEnd = dateOrNullNepalTime(record.date_roadblock_end_estimated);
+    return [{
+      id: String(record.id ?? `${roadName}:${location}:${reportedAt}`),
+      roadName: roadName || roadReference,
+      roadReference,
+      location,
+      district,
+      reason: textValue(record.closure_reason),
+      reportedAt,
+      estimatedEnd,
+      status: 'closed'
+    }];
+  }).sort((left, right) => Date.parse(right.reportedAt) - Date.parse(left.reportedAt));
+}
+
 function normalizeBipadRainfallStations(payload, now = Date.now()) {
   const rows = rowsFrom(payload);
   if (!rows.length) throw new Error('BIPAD rainfall response contained no readings');
@@ -814,6 +872,17 @@ async function getBipadAlerts() {
     sourceUrl: url,
     generatedAt: new Date().toISOString(),
     alerts: normalizeBipadAlerts(payload)
+  };
+}
+
+async function getDorRoadClosures() {
+  const payload = await fetchOfficialJson(DOR_ROAD_CLOSURES_URL);
+  return {
+    source: 'Department of Roads NAVIGATE',
+    sourceUrl: DOR_ROAD_CLOSURES_URL,
+    generatedAt: new Date().toISOString(),
+    freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
+    closures: normalizeDorRoadClosures(payload)
   };
 }
 
@@ -1023,7 +1092,8 @@ const server = http.createServer(async (request, response) => {
     '/api/rainfall-stations': getRainfallStations,
     '/api/bipad/river': getBipadRiverStations,
     '/api/bipad/rain': getBipadRainfallStations,
-    '/api/bipad/alerts': getBipadAlerts
+    '/api/bipad/alerts': getBipadAlerts,
+    '/api/road-closures': getDorRoadClosures
   };
   if (Object.hasOwn(sourceRoutes, pathname)) {
     if (request.method !== 'GET') {
@@ -1063,6 +1133,7 @@ module.exports = {
   filterFreshBipadRiverStations,
   normalizeBipadRainfallStations,
   normalizeBipadAlerts,
+  normalizeDorRoadClosures,
   sanitizeCommunityPhoto,
   validateCommunityReport,
   server

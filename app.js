@@ -5,6 +5,7 @@
   const bipadRiverApiUrl = typeof config.bipadRiverApiUrl === 'string' ? config.bipadRiverApiUrl : '/api/bipad/river';
   const bipadRainfallApiUrl = typeof config.bipadRainfallApiUrl === 'string' ? config.bipadRainfallApiUrl : '/api/bipad/rain';
   const bipadAlertsApiUrl = typeof config.bipadAlertsApiUrl === 'string' ? config.bipadAlertsApiUrl : '/api/bipad/alerts';
+  const roadClosuresApiUrl = typeof config.roadClosuresApiUrl === 'string' ? config.roadClosuresApiUrl : '/api/road-closures';
   const pollIntervalMs = Number.isFinite(config.pollIntervalMs) ? Math.max(config.pollIntervalMs, 30000) : 60000;
   const staleAfterMs = Number.isFinite(config.staleAfterMs) ? Math.max(config.staleAfterMs, 60000) : 30 * 60 * 1000;
   const strings = {
@@ -529,6 +530,40 @@
     incidentTypeWaterloggingLabel: 'पानी जमेको',
     incidentTypeAssistanceNeededLabel: 'सहयोग आवश्यक'
   });
+  Object.assign(strings.en, {
+    roadClosuresEyebrow: 'OFFICIAL ROAD CLOSURES',
+    roadClosuresTitle: 'Reported highway closures',
+    roadClosuresIntro: 'Only recent reports explicitly marked closed by the Department of Roads are shown.',
+    roadClosuresSource: 'Check DoR NAVIGATE',
+    roadClosuresLoading: 'Checking DoR NAVIGATE road reports…',
+    roadClosuresUnavailable: 'DoR NAVIGATE road reports could not be verified. Check the official source directly.',
+    roadClosuresEmpty: 'No recent, confirmed closed-road reports were returned for {district}. This does not mean roads are open.',
+    roadClosureClosed: 'Reported closed',
+    roadClosureDistrict: 'District',
+    roadClosureLocation: 'Location',
+    roadClosureReason: 'Reported reason',
+    roadClosureReference: 'Road reference',
+    roadClosureReported: 'Report time',
+    roadClosureEstimatedEnd: 'Estimated reopening',
+    roadClosuresCaveat: 'No listed closure does not mean a road is open or safe. Check DoR NAVIGATE and local authorities before travelling.'
+  });
+  Object.assign(strings.ne, {
+    roadClosuresEyebrow: 'आधिकारिक सडक बन्द',
+    roadClosuresTitle: 'बन्द भएको जनाइएका राजमार्ग',
+    roadClosuresIntro: 'सडक विभागले स्पष्ट रूपमा बन्द भनेका पछिल्ला प्रतिवेदन मात्र देखाइन्छ।',
+    roadClosuresSource: 'सडक विभाग NAVIGATE हेर्नुहोस्',
+    roadClosuresLoading: 'सडक विभाग NAVIGATE का सडक प्रतिवेदन जाँच हुँदैछ…',
+    roadClosuresUnavailable: 'सडक विभाग NAVIGATE का प्रतिवेदन पुष्टि गर्न सकिएन। आधिकारिक स्रोत प्रत्यक्ष जाँच गर्नुहोस्।',
+    roadClosuresEmpty: '{district} का लागि बन्द सडकको हालसालैको पुष्टि भएको प्रतिवेदन प्राप्त भएन। यसको अर्थ सडक खुला छ भन्ने होइन।',
+    roadClosureClosed: 'बन्द भएको जनाइएको',
+    roadClosureDistrict: 'जिल्ला',
+    roadClosureLocation: 'स्थान',
+    roadClosureReason: 'जनाइएको कारण',
+    roadClosureReference: 'सडक संकेत',
+    roadClosureReported: 'प्रतिवेदन समय',
+    roadClosureEstimatedEnd: 'खुल्ने अनुमानित समय',
+    roadClosuresCaveat: 'सूचीमा बन्द सडक नहुनु भनेको सडक खुला वा सुरक्षित छ भन्ने होइन। यात्रा गर्नुअघि सडक विभाग NAVIGATE र स्थानीय अधिकारीसँग जाँच गर्नुहोस्।'
+  });
   const districtsNe = {
     Achham: 'अछाम', Arghakhanchi: 'अर्घाखाँची', Baglung: 'बागलुङ', Baitadi: 'बैतडी',
     Bajhang: 'बझाङ', Bajura: 'बाजुरा', Banke: 'बाँके', Bara: 'बारा',
@@ -590,6 +625,8 @@
   let latestBipadRiverData = null;
   let latestBipadRainfallData = null;
   let latestBipadAlertsData = null;
+  let latestRoadClosuresData = null;
+  let roadClosuresChecked = false;
   let requestInFlight = false;
   let districtMap = null;
   const priorityMarkers = [];
@@ -666,6 +703,7 @@
     ]);
     updateMapLabels();
     renderMonitoring();
+    renderRoadClosures();
     updateBanner(Boolean(latestRiverData));
   }
 
@@ -2102,6 +2140,85 @@
     });
   }
 
+  function renderRoadClosures() {
+    const list = $('#road-closures-list');
+    list.replaceChildren();
+    const state = $('#road-closures-state');
+    if (!latestRoadClosuresData) {
+      state.textContent = roadClosuresChecked
+        ? strings[language].roadClosuresUnavailable
+        : strings[language].roadClosuresLoading;
+      return;
+    }
+
+    const selection = $('#district').value;
+    const closures = latestRoadClosuresData.closures.filter((closure) =>
+      !selection || selection.startsWith('river:') ||
+      districtKey(canonicalDistrict(closure.district)) === districtKey(canonicalDistrict(selection))
+    );
+    if (!closures.length) {
+      state.textContent = strings[language].roadClosuresEmpty
+        .replace('{district}', selectedDistrictLabel());
+      return;
+    }
+
+    state.textContent = `${latestRoadClosuresData.source} · ${strings[language].issued}: ${displayTime(latestRoadClosuresData.generatedAt)}`;
+    closures.slice(0, 30).forEach((closure) => {
+      const card = document.createElement('article');
+      card.className = 'road-closure-card';
+      const heading = document.createElement('div');
+      heading.className = 'road-closure-card-heading';
+      const title = document.createElement('h3');
+      title.textContent = closure.roadName;
+      const badge = document.createElement('span');
+      badge.className = 'road-closure-badge';
+      badge.textContent = strings[language].roadClosureClosed;
+      heading.append(title, badge);
+      card.append(heading);
+
+      const details = document.createElement('dl');
+      details.className = 'road-closure-details';
+      const addDetail = (label, value) => {
+        if (!value) return;
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        const description = document.createElement('dd');
+        term.textContent = label;
+        description.textContent = value;
+        row.append(term, description);
+        details.append(row);
+      };
+      addDetail(strings[language].roadClosureDistrict, closure.district);
+      addDetail(strings[language].roadClosureLocation, closure.location);
+      addDetail(strings[language].roadClosureReference, closure.roadReference);
+      addDetail(strings[language].roadClosureReason, closure.reason);
+      const reported = document.createElement('div');
+      const reportedLabel = document.createElement('dt');
+      const reportedTime = document.createElement('dd');
+      const time = document.createElement('time');
+      reportedLabel.textContent = strings[language].roadClosureReported;
+      time.dateTime = closure.reportedAt;
+      time.textContent = displayTime(closure.reportedAt);
+      reportedTime.append(time);
+      reported.append(reportedLabel, reportedTime);
+      details.append(reported);
+      if (closure.estimatedEnd) {
+        const estimated = document.createElement('div');
+        const estimatedLabel = document.createElement('dt');
+        const estimatedTime = document.createElement('dd');
+        const estimatedDate = document.createElement('time');
+        estimatedLabel.textContent = strings[language].roadClosureEstimatedEnd;
+        estimatedDate.dateTime = closure.estimatedEnd;
+        estimatedDate.textContent = displayTime(closure.estimatedEnd);
+        estimatedTime.append(estimatedDate);
+        estimated.append(estimatedLabel, estimatedTime);
+        details.append(estimated);
+      }
+      card.append(details);
+      list.append(card);
+    });
+  }
+
   function renderMonitoring() {
     renderFloodAlerts();
     renderPriorityLocations();
@@ -2245,6 +2362,18 @@
         (alert.affectedSettlements === undefined || Array.isArray(alert.affectedSettlements)));
   }
 
+  function validRoadClosuresResponse(data) {
+    return data && data.source === 'Department of Roads NAVIGATE' &&
+      data.sourceUrl === 'https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData' &&
+      Number.isFinite(Date.parse(data.generatedAt)) && Array.isArray(data.closures) &&
+      data.closures.every((closure) => closure && typeof closure.id === 'string' &&
+        typeof closure.roadName === 'string' && closure.roadName.length > 0 &&
+        typeof closure.status === 'string' && closure.status === 'closed' &&
+        Number.isFinite(Date.parse(closure.reportedAt)) &&
+        (closure.district === undefined || typeof closure.district === 'string') &&
+        (closure.reason === undefined || typeof closure.reason === 'string'));
+  }
+
   function updateBanner(connected) {
     const key = connected ? 'prototypeConnected' : 'prototypeBanner';
     const banner = $('.prototype-banner [data-i18n]');
@@ -2270,13 +2399,15 @@
         rainfallResult,
         bipadRiverResult,
         bipadRainfallResult,
-        bipadAlertsResult
+        bipadAlertsResult,
+        roadClosuresResult
       ] = await Promise.allSettled([
         fetchJson(riverApiUrl),
         fetchJson(rainfallApiUrl),
         fetchJson(bipadRiverApiUrl),
         fetchJson(bipadRainfallApiUrl),
-        fetchJson(bipadAlertsApiUrl)
+        fetchJson(bipadAlertsApiUrl),
+        fetchJson(roadClosuresApiUrl)
       ]);
       if (riverResult.status === 'fulfilled' && validRiverResponse(riverResult.value)) {
         latestRiverData = riverResult.value;
@@ -2310,8 +2441,16 @@
       if (!latestBipadAlertsData) {
         console.error('Unable to load verified BIPAD alerts:', bipadAlertsResult.status === 'rejected' ? bipadAlertsResult.reason : 'Invalid API response');
       }
+      latestRoadClosuresData = roadClosuresResult.status === 'fulfilled' && validRoadClosuresResponse(roadClosuresResult.value)
+        ? roadClosuresResult.value
+        : null;
+      roadClosuresChecked = true;
+      if (!latestRoadClosuresData) {
+        console.error('Unable to load verified DoR NAVIGATE road closures:', roadClosuresResult.status === 'rejected' ? roadClosuresResult.reason : 'Invalid API response');
+      }
       updateFloodAlertState();
       renderMonitoring();
+      renderRoadClosures();
     } finally {
       requestInFlight = false;
       button.disabled = false;

@@ -13,6 +13,7 @@ const {
   filterFreshBipadRiverStations,
   normalizeRainfallStations,
   normalizeRiverStations,
+  normalizeDorRoadClosures,
   sanitizeCommunityPhoto,
   validateCommunityReport,
   server
@@ -294,6 +295,99 @@ test('rainfall readings require a recent observation timestamp', () => {
   assert.equal(rows[0].current, true);
   assert.equal(rows[0].value, 12.5);
   assert.equal(rows[1].current, false);
+});
+
+test('DoR NAVIGATE includes only recent explicit road closures without an end time', () => {
+  const closures = normalizeDorRoadClosures({
+    data: [
+      {
+        id: 1,
+        closure_type: 'CLOSED',
+        date_roadblock_start: '2026-12-18 08:55:00',
+        date_roadblock_end: null,
+        date_roadblock_end_estimated: '2026-12-18 12:00:00',
+        road_name: 'Prithvi Highway',
+        road_refno: 'NH17',
+        location: 'Gajuri',
+        district: 'Dhading',
+        closure_reason: 'Flooding'
+      },
+      {
+        id: 2,
+        closure_type: 'OPEN',
+        date_roadblock_start: '2026-12-18 08:55:00',
+        road_name: 'Open road'
+      },
+      {
+        id: 3,
+        closure_type: 'CLOSED',
+        date_roadblock_start: '2026-12-18 08:55:00',
+        date_roadblock_end: '2026-12-18 08:59:00',
+        road_name: 'Reopened road'
+      },
+      {
+        id: 4,
+        closure_type: 'PARTIAL',
+        date_roadblock_start: '2026-12-18 08:55:00',
+        road_name: 'Partially open road'
+      },
+      {
+        id: 5,
+        closure_type: 'CLOSED',
+        date_roadblock_start: '2026-12-15 08:50:00',
+        road_name: 'Stale report'
+      },
+      {
+        id: 6,
+        closure_type: 'CLOSED',
+        road_name: 'Untimed report'
+      }
+    ]
+  }, now);
+
+  assert.equal(closures.length, 1);
+  assert.deepEqual(closures[0], {
+    id: '1',
+    roadName: 'Prithvi Highway',
+    roadReference: 'NH17',
+    location: 'Gajuri',
+    district: 'Dhading',
+    reason: 'Flooding',
+    reportedAt: '2026-12-18T03:10:00.000Z',
+    estimatedEnd: '2026-12-18T06:15:00.000Z',
+    status: 'closed'
+  });
+});
+
+test('DoR NAVIGATE rejects malformed closure feeds and never treats an empty feed as roads open', () => {
+  assert.throws(() => normalizeDorRoadClosures({ results: [] }, now), /did not contain a data list/);
+  assert.deepEqual(normalizeDorRoadClosures({ data: [] }, now), []);
+});
+
+test('DoR NAVIGATE accepts unset end-date sentinels and uses the latest report timestamp', () => {
+  const closures = normalizeDorRoadClosures({
+    data: [
+      {
+        id: 1,
+        closure_type: 'CLOSED',
+        date_roadblock_start: '2026-12-10 08:55:00',
+        date_created: '2026-12-18 08:55:00',
+        date_roadblock_end: '0000-00-00 00:00:00',
+        road_name: 'Prithvi Highway'
+      },
+      {
+        id: 2,
+        closure_type: 'CLOSED',
+        date_roadblock_start: '2026-12-18 08:55:00',
+        date_roadblock_end: 'not-a-date',
+        road_name: 'Unknown end-date road'
+      }
+    ]
+  }, now);
+
+  assert.equal(closures.length, 1);
+  assert.equal(closures[0].id, '1');
+  assert.equal(closures[0].reportedAt, '2026-12-18T03:10:00.000Z');
 });
 
 test('DHM gauge catalogue rainfall observations use latest_observation', () => {
