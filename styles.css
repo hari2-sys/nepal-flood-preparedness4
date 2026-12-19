@@ -633,7 +633,7 @@ body.lang-ne{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}.lang-ne .i
   margin: 16px 0 12px;
 }
 
-.road-closures-source {
+.road-closures-refresh {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -643,14 +643,18 @@ body.lang-ne{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}.lang-ne .i
   border-radius: 8px;
   background: #edf6ef;
   color: var(--green-dark);
+  cursor: pointer;
   font-size: 14px;
   font-weight: 700;
-  text-decoration: none;
 }
 
-.road-closures-source:hover {
+.road-closures-refresh:hover:not(:disabled) {
   background: #dceee0;
-  text-decoration: underline;
+}
+
+.road-closures-refresh:disabled {
+  cursor: wait;
+  opacity: .7;
 }
 
 .road-closures-list {
@@ -747,7 +751,7 @@ body.lang-ne{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}.lang-ne .i
     font-size: 21px;
   }
 
-  .road-closures-source {
+  .road-closures-refresh {
     min-height: 38px;
   }
 
