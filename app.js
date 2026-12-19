@@ -666,6 +666,7 @@
     ]);
     updateMapLabels();
     renderMonitoring();
+    updateBanner(Boolean(latestRiverData));
   }
 
   function renderEmergencyContacts() {
