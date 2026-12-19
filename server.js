@@ -362,7 +362,10 @@ function dateOrNull(value) {
 
 function dateOrNullNepalTime(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
-  const normalized = value.trim().replace(' ', 'T');
+  const raw = value.trim();
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(raw)
+    ? `${raw}T00:00:00`
+    : raw.replace(' ', 'T');
   const zoned = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(normalized)
     ? normalized
     : `${normalized}+05:45`;
@@ -692,6 +695,51 @@ function normalizeDorRoadClosures(payload, now = Date.now()) {
   }).sort((left, right) => Date.parse(right.reportedAt) - Date.parse(left.reportedAt));
 }
 
+function normalizeBipadRoadClosures(payload, now = Date.now()) {
+  const records = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload?.results)
+      ? payload.results
+      : Array.isArray(payload?.data)
+        ? payload.data
+        : null;
+  if (!records) throw new Error('BIPAD highway response did not contain a road list');
+
+  const recordsById = new Map();
+  const normalized = records.map((record) => {
+    if (!record || typeof record !== 'object') return record;
+    const coordinates = coordinatesFrom(record);
+    recordsById.set(String(record.id), record);
+    return {
+      id: record.id,
+      closure_type: record.status ?? record.closureType ?? record.closure_type,
+      date_roadblock_start: record.dateRoadblockStart ?? record.date_roadblock_start,
+      date_created: record.modifiedOn ?? record.modified_on,
+      date_roadblock_end: record.dateRoadblockEnd ?? record.date_roadblock_end,
+      date_roadblock_end_estimated:
+        record.dateRoadblockEndEstimated ?? record.date_roadblock_end_estimated,
+      road_name: record.title ?? record.roadName ?? record.road_name ?? record.highwayName,
+      road_refno: record.roadRefno ?? record.road_refno,
+      link_code: record.linkCode ?? record.link_code,
+      location: record.location,
+      district: districtFromRecord(record, coordinates.lat, coordinates.lon),
+      closure_reason: record.closureReason ?? record.closure_reason
+    };
+  });
+  return normalizeDorRoadClosures({ data: normalized }, now).map((closure) => {
+    const record = recordsById.get(closure.id);
+    const sourceUpdatedAt = dateOrNullNepalTime(record?.modifiedOn ?? record?.modified_on);
+    const closureStartedAt = dateOrNullNepalTime(
+      record?.dateRoadblockStart ?? record?.date_roadblock_start
+    );
+    return {
+      ...closure,
+      ...(sourceUpdatedAt ? { sourceUpdatedAt } : {}),
+      ...(closureStartedAt ? { closureStartedAt } : {})
+    };
+  });
+}
+
 function normalizeBipadRainfallStations(payload, now = Date.now()) {
   const rows = rowsFrom(payload);
   if (!rows.length) throw new Error('BIPAD rainfall response contained no readings');
@@ -875,15 +923,34 @@ async function getBipadAlerts() {
   };
 }
 
-async function getDorRoadClosures() {
-  const payload = await fetchOfficialJson(DOR_ROAD_CLOSURES_URL);
-  return {
-    source: 'Department of Roads NAVIGATE',
-    sourceUrl: DOR_ROAD_CLOSURES_URL,
-    generatedAt: new Date().toISOString(),
-    freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
-    closures: normalizeDorRoadClosures(payload)
-  };
+async function getDorRoadClosures(fetchJson = fetchOfficialJson) {
+  try {
+    const payload = await fetchJson(DOR_ROAD_CLOSURES_URL);
+    return {
+      source: 'Department of Roads NAVIGATE',
+      sourceUrl: DOR_ROAD_CLOSURES_URL,
+      generatedAt: new Date().toISOString(),
+      freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
+      closures: normalizeDorRoadClosures(payload)
+    };
+  } catch (navigateError) {
+    const bipadUrl = `${BIPAD_API}/highway/?limit=500&format=json`;
+    try {
+      const payload = await fetchJson(bipadUrl);
+      return {
+        source: 'BIPAD Portal highway (NAVIGATE fallback)',
+        sourceUrl: bipadUrl,
+        generatedAt: new Date().toISOString(),
+        freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
+        closures: normalizeBipadRoadClosures(payload)
+      };
+    } catch (bipadError) {
+      throw new AggregateError(
+        [navigateError, bipadError],
+        'DoR NAVIGATE and BIPAD highway road feeds are unavailable'
+      );
+    }
+  }
 }
 
 function sendJson(response, status, value) {
@@ -1133,7 +1200,9 @@ module.exports = {
   filterFreshBipadRiverStations,
   normalizeBipadRainfallStations,
   normalizeBipadAlerts,
+  normalizeBipadRoadClosures,
   normalizeDorRoadClosures,
+  getDorRoadClosures,
   sanitizeCommunityPhoto,
   validateCommunityReport,
   server

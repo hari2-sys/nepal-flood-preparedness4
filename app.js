@@ -533,10 +533,10 @@
   Object.assign(strings.en, {
     roadClosuresEyebrow: 'OFFICIAL ROAD CLOSURES',
     roadClosuresTitle: 'Reported highway closures',
-    roadClosuresIntro: 'Only recent reports explicitly marked closed by the Department of Roads are shown.',
+    roadClosuresIntro: 'Recent explicit closures from DoR NAVIGATE, with BIPAD highway reports as a live fallback.',
     roadClosuresRefresh: 'Refresh road reports',
-    roadClosuresLoading: 'Checking DoR NAVIGATE road reports…',
-    roadClosuresUnavailable: 'Road reports could not be loaded. Try refreshing; no data does not mean roads are open.',
+    roadClosuresLoading: 'Checking official road reports…',
+    roadClosuresUnavailable: 'DoR NAVIGATE and BIPAD road reports could not be loaded. Try refreshing; no data does not mean roads are open.',
     roadClosuresEmpty: 'No recent, confirmed closed-road reports were returned for {district}. This does not mean roads are open.',
     roadClosureClosed: 'Reported closed',
     roadClosureDistrict: 'District',
@@ -544,16 +544,19 @@
     roadClosureReason: 'Reported reason',
     roadClosureReference: 'Road reference',
     roadClosureReported: 'Report time',
+    roadClosureUpdated: 'BIPAD source update',
+    roadClosureStarted: 'Closure started',
     roadClosureEstimatedEnd: 'Estimated reopening',
+    roadClosureEstimatePassed: 'past estimate; source still reports closed',
     roadClosuresCaveat: 'No listed closure does not mean a road is open or safe. Confirm with local authorities before travelling.'
   });
   Object.assign(strings.ne, {
     roadClosuresEyebrow: 'आधिकारिक सडक बन्द',
     roadClosuresTitle: 'बन्द भएको जनाइएका राजमार्ग',
-    roadClosuresIntro: 'सडक विभागले स्पष्ट रूपमा बन्द भनेका पछिल्ला प्रतिवेदन मात्र देखाइन्छ।',
+    roadClosuresIntro: 'सडक विभाग NAVIGATE का पछिल्ला बन्द प्रतिवेदन; त्यो उपलब्ध नभए BIPAD राजमार्ग स्रोत।',
     roadClosuresRefresh: 'सडक प्रतिवेदन पुनः जाँच्नुहोस्',
-    roadClosuresLoading: 'सडक विभाग NAVIGATE का सडक प्रतिवेदन जाँच हुँदैछ…',
-    roadClosuresUnavailable: 'सडक प्रतिवेदन लोड गर्न सकिएन। पुनः जाँच्नुहोस्; जानकारी नआउनु सडक खुला भएको प्रमाण होइन।',
+    roadClosuresLoading: 'आधिकारिक सडक प्रतिवेदन जाँच हुँदैछ…',
+    roadClosuresUnavailable: 'सडक विभाग NAVIGATE र BIPAD का प्रतिवेदन लोड हुन सकेनन्। पुनः जाँच्नुहोस्; जानकारी नआउनु सडक खुला भएको प्रमाण होइन।',
     roadClosuresEmpty: '{district} का लागि बन्द सडकको हालसालैको पुष्टि भएको प्रतिवेदन प्राप्त भएन। यसको अर्थ सडक खुला छ भन्ने होइन।',
     roadClosureClosed: 'बन्द भएको जनाइएको',
     roadClosureDistrict: 'जिल्ला',
@@ -561,7 +564,10 @@
     roadClosureReason: 'जनाइएको कारण',
     roadClosureReference: 'सडक संकेत',
     roadClosureReported: 'प्रतिवेदन समय',
+    roadClosureUpdated: 'BIPAD स्रोत अपडेट',
+    roadClosureStarted: 'बन्द सुरु भएको समय',
     roadClosureEstimatedEnd: 'खुल्ने अनुमानित समय',
+    roadClosureEstimatePassed: 'अनुमानित समय बितिसकेको छ; स्रोतले अझै बन्द जनाएको छ',
     roadClosuresCaveat: 'सूचीमा बन्द सडक नहुनु भनेको सडक खुला वा सुरक्षित छ भन्ने होइन। यात्रा गर्नुअघि स्थानीय अधिकारीसँग पुष्टि गर्नुहोस्।'
   });
   const districtsNe = {
@@ -2199,12 +2205,27 @@
       const reportedLabel = document.createElement('dt');
       const reportedTime = document.createElement('dd');
       const time = document.createElement('time');
-      reportedLabel.textContent = strings[language].roadClosureReported;
-      time.dateTime = closure.reportedAt;
-      time.textContent = displayTime(closure.reportedAt);
+      const reportTime = closure.sourceUpdatedAt || closure.reportedAt;
+      reportedLabel.textContent = closure.sourceUpdatedAt
+        ? strings[language].roadClosureUpdated
+        : strings[language].roadClosureReported;
+      time.dateTime = reportTime;
+      time.textContent = displayTime(reportTime);
       reportedTime.append(time);
       reported.append(reportedLabel, reportedTime);
       details.append(reported);
+      if (closure.sourceUpdatedAt && closure.closureStartedAt) {
+        const started = document.createElement('div');
+        const startedLabel = document.createElement('dt');
+        const startedTime = document.createElement('dd');
+        const startedDate = document.createElement('time');
+        startedLabel.textContent = strings[language].roadClosureStarted;
+        startedDate.dateTime = closure.closureStartedAt;
+        startedDate.textContent = displayTime(closure.closureStartedAt);
+        startedTime.append(startedDate);
+        started.append(startedLabel, startedTime);
+        details.append(started);
+      }
       if (closure.estimatedEnd) {
         const estimated = document.createElement('div');
         const estimatedLabel = document.createElement('dt');
@@ -2212,7 +2233,10 @@
         const estimatedDate = document.createElement('time');
         estimatedLabel.textContent = strings[language].roadClosureEstimatedEnd;
         estimatedDate.dateTime = closure.estimatedEnd;
-        estimatedDate.textContent = displayTime(closure.estimatedEnd);
+        const estimatedTimeText = displayTime(closure.estimatedEnd);
+        estimatedDate.textContent = Date.parse(closure.estimatedEnd) < Date.now()
+          ? `${estimatedTimeText} (${strings[language].roadClosureEstimatePassed})`
+          : estimatedTimeText;
         estimatedTime.append(estimatedDate);
         estimated.append(estimatedLabel, estimatedTime);
         details.append(estimated);
@@ -2366,13 +2390,18 @@
   }
 
   function validRoadClosuresResponse(data) {
-    return data && data.source === 'Department of Roads NAVIGATE' &&
-      data.sourceUrl === 'https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData' &&
+    const expectedSources = {
+      'Department of Roads NAVIGATE': 'https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData',
+      'BIPAD Portal highway (NAVIGATE fallback)': 'https://bipadportal.gov.np/api/v1/highway/?limit=500&format=json'
+    };
+    return data && expectedSources[data.source] === data.sourceUrl &&
       Number.isFinite(Date.parse(data.generatedAt)) && Array.isArray(data.closures) &&
       data.closures.every((closure) => closure && typeof closure.id === 'string' &&
         typeof closure.roadName === 'string' && closure.roadName.length > 0 &&
         typeof closure.status === 'string' && closure.status === 'closed' &&
         Number.isFinite(Date.parse(closure.reportedAt)) &&
+        (closure.sourceUpdatedAt === undefined || Number.isFinite(Date.parse(closure.sourceUpdatedAt))) &&
+        (closure.closureStartedAt === undefined || Number.isFinite(Date.parse(closure.closureStartedAt))) &&
         (closure.district === undefined || typeof closure.district === 'string') &&
         (closure.reason === undefined || typeof closure.reason === 'string'));
   }

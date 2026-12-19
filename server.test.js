@@ -13,7 +13,9 @@ const {
   filterFreshBipadRiverStations,
   normalizeRainfallStations,
   normalizeRiverStations,
+  normalizeBipadRoadClosures,
   normalizeDorRoadClosures,
+  getDorRoadClosures,
   sanitizeCommunityPhoto,
   validateCommunityReport,
   server
@@ -388,6 +390,132 @@ test('DoR NAVIGATE accepts unset end-date sentinels and uses the latest report t
   assert.equal(closures.length, 1);
   assert.equal(closures[0].id, '1');
   assert.equal(closures[0].reportedAt, '2026-12-18T03:10:00.000Z');
+});
+
+test('DoR NAVIGATE parses date-only timestamps as Nepal-local dates', () => {
+  const closures = normalizeDorRoadClosures({
+    data: [{
+      id: 7,
+      closure_type: 'CLOSED',
+      date_created: '2026-12-18',
+      date_roadblock_end: null,
+      road_name: 'Date-only report'
+    }]
+  }, now);
+
+  assert.equal(closures.length, 1);
+  assert.equal(closures[0].reportedAt, '2026-12-17T18:15:00.000Z');
+});
+
+test('BIPAD highway fallback includes only recent explicitly closed roads without an end time', () => {
+  const closures = normalizeBipadRoadClosures({
+    count: 4,
+    results: [
+      {
+        id: 401,
+        title: 'Prithvi Highway',
+        roadRefno: 'NH17',
+        location: 'Gajuri, Dhading',
+        district: 1,
+        point: { type: 'Point', coordinates: [84.88, 27.77] },
+        status: 'CLOSED',
+        closureReason: 'Flooding',
+        dateRoadblockStart: '2026-12-18T08:55:00+05:45',
+        dateRoadblockEnd: null,
+        dateRoadblockEndEstimated: '2026-12-18T12:00:00+05:45'
+      },
+      {
+        id: 402,
+        title: 'Open road with landslide note',
+        status: 'OPEN',
+        closureReason: 'Landslide',
+        dateRoadblockStart: '2026-12-18T08:55:00+05:45',
+        dateRoadblockEnd: null
+      },
+      {
+        id: 403,
+        title: 'Ended closure',
+        status: 'CLOSED',
+        dateRoadblockStart: '2026-12-18T08:55:00+05:45',
+        dateRoadblockEnd: '2026-12-18T08:59:00+05:45'
+      },
+      {
+        id: 404,
+        title: 'Still marked closed after recent BIPAD update',
+        status: 'CLOSED',
+        dateRoadblockStart: '2026-12-10T08:55:00+05:45',
+        modifiedOn: '2026-12-18T08:50:00+05:45',
+        dateRoadblockEnd: null
+      },
+      {
+        id: 405,
+        title: 'Stale closure',
+        status: 'CLOSED',
+        dateRoadblockStart: '2026-12-10T08:55:00+05:45',
+        modifiedOn: '2026-12-10T09:00:00+05:45',
+        dateRoadblockEnd: null
+      }
+    ]
+  }, now);
+
+  assert.equal(closures.length, 2);
+  assert.deepEqual(closures[0], {
+    id: '401',
+    roadName: 'Prithvi Highway',
+    roadReference: 'NH17',
+    location: 'Gajuri, Dhading',
+    district: 'Dhading',
+    reason: 'Flooding',
+    reportedAt: '2026-12-18T03:10:00.000Z',
+    estimatedEnd: '2026-12-18T06:15:00.000Z',
+    status: 'closed',
+    closureStartedAt: '2026-12-18T03:10:00.000Z'
+  });
+  assert.deepEqual(closures[1], {
+    id: '404',
+    roadName: 'Still marked closed after recent BIPAD update',
+    roadReference: '',
+    location: '',
+    district: '',
+    reason: '',
+    reportedAt: '2026-12-18T03:05:00.000Z',
+    estimatedEnd: null,
+    status: 'closed',
+    sourceUpdatedAt: '2026-12-18T03:05:00.000Z',
+    closureStartedAt: '2026-12-10T03:10:00.000Z'
+  });
+  assert.throws(() => normalizeBipadRoadClosures({ count: 0 }, now), /did not contain a road list/);
+});
+
+test('road feed prefers valid NAVIGATE responses and falls back to BIPAD on NAVIGATE failure', async () => {
+  const requests = [];
+  const fallback = await getDorRoadClosures(async (url) => {
+    requests.push(url);
+    if (url.includes('navigate.dor.gov.np')) throw new Error('NAVIGATE unavailable');
+    return {
+      results: [{
+        id: 501,
+        title: 'Arniko Highway',
+        location: 'Bhaktapur',
+        status: 'CLOSED',
+        dateRoadblockStart: '2026-12-18T08:55:00+05:45',
+        dateRoadblockEnd: null
+      }]
+    };
+  });
+  assert.deepEqual(requests, [
+    'https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData',
+    'https://bipadportal.gov.np/api/v1/highway/?limit=500&format=json'
+  ]);
+  assert.equal(fallback.source, 'BIPAD Portal highway (NAVIGATE fallback)');
+  assert.equal(fallback.closures.length, 1);
+
+  const emptyNavigate = await getDorRoadClosures(async (url) => {
+    assert.match(url, /navigate\.dor\.gov\.np/);
+    return { data: [] };
+  });
+  assert.equal(emptyNavigate.source, 'Department of Roads NAVIGATE');
+  assert.deepEqual(emptyNavigate.closures, []);
 });
 
 test('DHM gauge catalogue rainfall observations use latest_observation', () => {
