@@ -533,12 +533,14 @@
   Object.assign(strings.en, {
     roadClosuresEyebrow: 'OFFICIAL ROAD CLOSURES',
     roadClosuresTitle: 'Reported highway closures',
-    roadClosuresIntro: 'Recent explicit closures from DoR NAVIGATE, with BIPAD highway reports as a live fallback.',
+    roadClosuresIntro: 'DoR NAVIGATE closures, with BIPAD checked when no current report is available. Older reports stay visible with a verification warning.',
     roadClosuresSource: 'Open DoR NAVIGATE portal',
     roadClosuresLoading: 'Checking official road reports…',
     roadClosuresUnavailable: 'Road reports are unavailable right now. No data does not mean roads are open; consult local authorities.',
-    roadClosuresEmpty: 'No recent, confirmed closed-road reports were returned for {district}. This does not mean roads are open.',
+    roadClosuresEmpty: 'No closed-road reports were returned for {district}. This does not confirm that roads are open.',
     roadClosureClosed: 'Reported closed',
+    roadClosureStale: 'Old report — verify',
+    roadClosureStaleNote: 'The source still marks this road closed, but the report is older than 72 hours. Confirm its status before travelling.',
     roadClosureDistrict: 'District',
     roadClosureLocation: 'Location',
     roadClosureReason: 'Reported reason',
@@ -548,17 +550,19 @@
     roadClosureStarted: 'Closure started',
     roadClosureEstimatedEnd: 'Estimated reopening',
     roadClosureEstimatePassed: 'past estimate; source still reports closed',
-    roadClosuresCaveat: 'No listed closure does not mean a road is open or safe. Confirm with local authorities before travelling.'
+    roadClosuresCaveat: 'No listed closure does not mean a road is open or safe. Old reports need confirmation; check DoR NAVIGATE and local authorities before travelling.'
   });
   Object.assign(strings.ne, {
     roadClosuresEyebrow: 'आधिकारिक सडक बन्द',
     roadClosuresTitle: 'बन्द भएको जनाइएका राजमार्ग',
-    roadClosuresIntro: 'सडक विभाग NAVIGATE का पछिल्ला बन्द प्रतिवेदन; त्यो उपलब्ध नभए BIPAD राजमार्ग स्रोत।',
+    roadClosuresIntro: 'DoR NAVIGATE का बन्द प्रतिवेदन; हालसालैको प्रतिवेदन नभए BIPAD जाँचिन्छ। ७२ घण्टाभन्दा पुराना प्रतिवेदन पुष्टि गर्नुपर्ने चेतावनीसहित देखाइन्छ।',
     roadClosuresSource: 'DoR NAVIGATE पोर्टल खोल्नुहोस्',
     roadClosuresLoading: 'आधिकारिक सडक प्रतिवेदन जाँच हुँदैछ…',
     roadClosuresUnavailable: 'सडक प्रतिवेदन अहिले उपलब्ध छैन। जानकारी नआउनु सडक खुला भएको प्रमाण होइन; स्थानीय अधिकारीसँग बुझ्नुहोस्।',
-    roadClosuresEmpty: '{district} का लागि बन्द सडकको हालसालैको पुष्टि भएको प्रतिवेदन प्राप्त भएन। यसको अर्थ सडक खुला छ भन्ने होइन।',
+    roadClosuresEmpty: '{district} का लागि बन्द सडकको प्रतिवेदन प्राप्त भएन। यसले सडक खुला छ भन्ने पुष्टि गर्दैन।',
     roadClosureClosed: 'बन्द भएको जनाइएको',
+    roadClosureStale: 'पुरानो प्रतिवेदन — पुष्टि गर्नुहोस्',
+    roadClosureStaleNote: 'स्रोतले अझै यो सडक बन्द जनाएको छ, तर प्रतिवेदन ७२ घण्टाभन्दा पुरानो छ। यात्रा गर्नुअघि अवस्था पुष्टि गर्नुहोस्।',
     roadClosureDistrict: 'जिल्ला',
     roadClosureLocation: 'स्थान',
     roadClosureReason: 'जनाइएको कारण',
@@ -568,7 +572,7 @@
     roadClosureStarted: 'बन्द सुरु भएको समय',
     roadClosureEstimatedEnd: 'खुल्ने अनुमानित समय',
     roadClosureEstimatePassed: 'अनुमानित समय बितिसकेको छ; स्रोतले अझै बन्द जनाएको छ',
-    roadClosuresCaveat: 'सूचीमा बन्द सडक नहुनु भनेको सडक खुला वा सुरक्षित छ भन्ने होइन। यात्रा गर्नुअघि स्थानीय अधिकारीसँग पुष्टि गर्नुहोस्।'
+    roadClosuresCaveat: 'सूचीमा बन्द सडक नहुनु भनेको सडक खुला वा सुरक्षित छ भन्ने होइन। पुराना प्रतिवेदन पुष्टि गर्नुहोस्; यात्रा गर्नुअघि DoR NAVIGATE र स्थानीय अधिकारीसँग बुझ्नुहोस्।'
   });
   const districtsNe = {
     Achham: 'अछाम', Arghakhanchi: 'अर्घाखाँची', Baglung: 'बागलुङ', Baitadi: 'बैतडी',
@@ -2181,9 +2185,18 @@
       title.textContent = closure.roadName;
       const badge = document.createElement('span');
       badge.className = 'road-closure-badge';
-      badge.textContent = strings[language].roadClosureClosed;
+      if (closure.stale) badge.classList.add('road-closure-badge-stale');
+      badge.textContent = closure.stale
+        ? strings[language].roadClosureStale
+        : strings[language].roadClosureClosed;
       heading.append(title, badge);
       card.append(heading);
+      if (closure.stale) {
+        const staleNote = document.createElement('p');
+        staleNote.className = 'road-closure-stale-note';
+        staleNote.textContent = strings[language].roadClosureStaleNote;
+        card.append(staleNote);
+      }
 
       const details = document.createElement('dl');
       details.className = 'road-closure-details';
@@ -2400,6 +2413,7 @@
         typeof closure.roadName === 'string' && closure.roadName.length > 0 &&
         typeof closure.status === 'string' && closure.status === 'closed' &&
         Number.isFinite(Date.parse(closure.reportedAt)) &&
+        (closure.stale === undefined || typeof closure.stale === 'boolean') &&
         (closure.sourceUpdatedAt === undefined || Number.isFinite(Date.parse(closure.sourceUpdatedAt))) &&
         (closure.closureStartedAt === undefined || Number.isFinite(Date.parse(closure.closureStartedAt))) &&
         (closure.district === undefined || typeof closure.district === 'string') &&

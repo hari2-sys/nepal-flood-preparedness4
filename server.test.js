@@ -299,7 +299,7 @@ test('rainfall readings require a recent observation timestamp', () => {
   assert.equal(rows[1].current, false);
 });
 
-test('DoR NAVIGATE includes only recent explicit road closures without an end time', () => {
+test('DoR NAVIGATE keeps explicit closures, marking reports older than 72 hours stale', () => {
   const closures = normalizeDorRoadClosures({
     data: [
       {
@@ -347,7 +347,7 @@ test('DoR NAVIGATE includes only recent explicit road closures without an end ti
     ]
   }, now);
 
-  assert.equal(closures.length, 1);
+  assert.equal(closures.length, 2);
   assert.deepEqual(closures[0], {
     id: '1',
     roadName: 'Prithvi Highway',
@@ -359,11 +359,44 @@ test('DoR NAVIGATE includes only recent explicit road closures without an end ti
     estimatedEnd: '2026-12-18T06:15:00.000Z',
     status: 'closed'
   });
+  assert.deepEqual(closures[1], {
+    id: '5',
+    roadName: 'Stale report',
+    roadReference: '',
+    location: '',
+    district: '',
+    reason: '',
+    reportedAt: '2026-12-15T03:05:00.000Z',
+    estimatedEnd: null,
+    status: 'closed',
+    stale: true
+  });
 });
 
 test('DoR NAVIGATE rejects malformed closure feeds and never treats an empty feed as roads open', () => {
   assert.throws(() => normalizeDorRoadClosures({ results: [] }, now), /did not contain a data list/);
   assert.deepEqual(normalizeDorRoadClosures({ data: [] }, now), []);
+});
+
+test('DoR NAVIGATE old CLOSED records are surfaced with a stale marker', () => {
+  const closures = normalizeDorRoadClosures({
+    data: [{
+      id: '934',
+      date_created: '2026-09-27',
+      date_roadblock_start: '2026-09-27 04:00:00',
+      date_roadblock_end: null,
+      road_name: 'Bagmati River - Tikabhairab',
+      road_refno: 'NH37',
+      district: 'Lalitpur',
+      closure_reason: 'Landslide',
+      closure_type: 'CLOSED'
+    }]
+  }, now);
+
+  assert.equal(closures.length, 1);
+  assert.equal(closures[0].status, 'closed');
+  assert.equal(closures[0].stale, true);
+  assert.equal(closures[0].reportedAt, '2026-09-26T22:15:00.000Z');
 });
 
 test('DoR NAVIGATE accepts unset end-date sentinels and uses the latest report timestamp', () => {
@@ -407,7 +440,7 @@ test('DoR NAVIGATE parses date-only timestamps as Nepal-local dates', () => {
   assert.equal(closures[0].reportedAt, '2026-12-17T18:15:00.000Z');
 });
 
-test('BIPAD highway fallback includes only recent explicitly closed roads without an end time', () => {
+test('BIPAD highway fallback keeps explicit closures and marks stale reports', () => {
   const closures = normalizeBipadRoadClosures({
     count: 4,
     results: [
@@ -458,7 +491,7 @@ test('BIPAD highway fallback includes only recent explicitly closed roads withou
     ]
   }, now);
 
-  assert.equal(closures.length, 2);
+  assert.equal(closures.length, 3);
   assert.deepEqual(closures[0], {
     id: '401',
     roadName: 'Prithvi Highway',
@@ -482,6 +515,20 @@ test('BIPAD highway fallback includes only recent explicitly closed roads withou
     estimatedEnd: null,
     status: 'closed',
     sourceUpdatedAt: '2026-12-18T03:05:00.000Z',
+    closureStartedAt: '2026-12-10T03:10:00.000Z'
+  });
+  assert.deepEqual(closures[2], {
+    id: '405',
+    roadName: 'Stale closure',
+    roadReference: '',
+    location: '',
+    district: '',
+    reason: '',
+    reportedAt: '2026-12-10T03:15:00.000Z',
+    estimatedEnd: null,
+    status: 'closed',
+    stale: true,
+    sourceUpdatedAt: '2026-12-10T03:15:00.000Z',
     closureStartedAt: '2026-12-10T03:10:00.000Z'
   });
   assert.throws(() => normalizeBipadRoadClosures({ count: 0 }, now), /did not contain a road list/);
@@ -510,12 +557,43 @@ test('road feed prefers valid NAVIGATE responses and falls back to BIPAD on NAVI
   assert.equal(fallback.source, 'BIPAD Portal highway (NAVIGATE fallback)');
   assert.equal(fallback.closures.length, 1);
 
+  const emptyNavigateRequests = [];
   const emptyNavigate = await getDorRoadClosures(async (url) => {
-    assert.match(url, /navigate\.dor\.gov\.np/);
-    return { data: [] };
+    emptyNavigateRequests.push(url);
+    if (url.includes('navigate.dor.gov.np')) return { data: [] };
+    return { results: [] };
   });
+  assert.deepEqual(emptyNavigateRequests, [
+    'https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData',
+    'https://bipadportal.gov.np/api/v1/highway/?limit=500&format=json'
+  ]);
   assert.equal(emptyNavigate.source, 'Department of Roads NAVIGATE');
   assert.deepEqual(emptyNavigate.closures, []);
+
+  const fresherBipad = await getDorRoadClosures(async (url) => {
+    if (url.includes('navigate.dor.gov.np')) {
+      return {
+        data: [{
+          id: 'old',
+          closure_type: 'CLOSED',
+          date_roadblock_start: '2026-12-10 08:55:00',
+          date_roadblock_end: null,
+          road_name: 'Old NAVIGATE record'
+        }]
+      };
+    }
+    return {
+      results: [{
+        id: 502,
+        title: 'Current BIPAD record',
+        status: 'CLOSED',
+        dateRoadblockStart: '2026-12-18T08:55:00+05:45',
+        dateRoadblockEnd: null
+      }]
+    };
+  });
+  assert.equal(fresherBipad.source, 'BIPAD Portal highway (NAVIGATE fallback)');
+  assert.equal(fresherBipad.closures[0].roadName, 'Current BIPAD record');
 });
 
 test('DHM gauge catalogue rainfall observations use latest_observation', () => {
