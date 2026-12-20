@@ -691,21 +691,6 @@ body.lang-ne{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}.lang-ne .i
   font-weight: 800;
 }
 
-.road-closure-badge-stale {
-  max-width: 55%;
-  background: #fff1c2;
-  color: #76500b;
-  text-align: center;
-  white-space: normal;
-}
-
-.road-closure-stale-note {
-  margin: 10px 0 0;
-  color: #76500b;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 .road-closure-details {
   display: grid;
   gap: 6px;

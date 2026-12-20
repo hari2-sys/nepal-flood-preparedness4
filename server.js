@@ -671,7 +671,7 @@ function normalizeDorRoadClosures(payload, now = Date.now()) {
       dateOrNullNepalTime(record.date_created)
     ].filter(Boolean).sort((left, right) => Date.parse(right) - Date.parse(left))[0] || null;
     const age = reportedAt ? now - Date.parse(reportedAt) : Infinity;
-    if (age < 0 || !reportedAt) return [];
+    if (age < 0 || age > MAX_ROAD_CLOSURE_AGE_MS || !reportedAt) return [];
 
     const roadName = textValue(record.road_name);
     const location = textValue(record.location);
@@ -690,8 +690,7 @@ function normalizeDorRoadClosures(payload, now = Date.now()) {
       reason: textValue(record.closure_reason),
       reportedAt,
       estimatedEnd,
-      status: 'closed',
-      ...(age > MAX_ROAD_CLOSURE_AGE_MS ? { stale: true } : {})
+      status: 'closed'
     }];
   }).sort((left, right) => Date.parse(right.reportedAt) - Date.parse(left.reportedAt));
 }
@@ -937,7 +936,7 @@ async function getDorRoadClosures(fetchJson = fetchOfficialJson) {
       freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
       closures
     };
-    if (closures.some((closure) => !closure.stale)) return navigateResult;
+    if (closures.length) return navigateResult;
   } catch (error) {
     navigateError = error;
   }
@@ -953,15 +952,8 @@ async function getDorRoadClosures(fetchJson = fetchOfficialJson) {
       freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
       closures
     };
-    const newest = (records) => records.reduce(
-      (latest, record) => Math.max(latest, Date.parse(record.reportedAt)),
-      -Infinity
-    );
-    if (
-      closures.some((closure) => !closure.stale) ||
-      (closures.length && (!navigateResult?.closures.length || newest(closures) > newest(navigateResult.closures)))
-    ) return bipadResult;
-    return navigateResult || bipadResult;
+    if (closures.length || !navigateResult) return bipadResult;
+    return navigateResult;
   } catch (bipadError) {
     if (navigateResult) return navigateResult;
     throw new AggregateError(
