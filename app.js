@@ -451,7 +451,15 @@
     impactTimelineTitle: 'Timeline of important updates',
     impactNoTimeline: 'No sourced timeline updates have been added.',
     impactMediaAlt: 'Disaster impact documentation',
-    impactSourceLink: 'View source'
+    impactSourceLink: 'View source',
+    impactHistorical: 'Historical disaster · not a current flood alert',
+    impactIncidentOverview: 'Incident overview',
+    impactOriginArea: 'Origin area',
+    impactRiverCorridor: 'River movement corridor',
+    impactAffectedDistricts: 'Districts named in supplied reports and warnings',
+    impactScientificExplanation: 'Scientific explanation',
+    impactSources: 'References',
+    impactPublicationDateUnknown: 'Publication date not available'
   });
   Object.assign(strings.ne, {
     impactTrackerEyebrow: 'विपद् प्रभाव अनुगमन',
@@ -494,7 +502,15 @@
     impactTimelineTitle: 'महत्त्वपूर्ण अद्यावधिकको समयरेखा',
     impactNoTimeline: 'स्रोतसहितका समयरेखा अद्यावधिक थपिएका छैनन्।',
     impactMediaAlt: 'विपद् प्रभावको अभिलेख',
-    impactSourceLink: 'स्रोत हेर्नुहोस्'
+    impactSourceLink: 'स्रोत हेर्नुहोस्',
+    impactHistorical: 'ऐतिहासिक विपद् · हालको बाढी चेतावनी होइन',
+    impactIncidentOverview: 'घटनाको विवरण',
+    impactOriginArea: 'उद्गम क्षेत्र',
+    impactRiverCorridor: 'नदीको बहाव मार्ग',
+    impactAffectedDistricts: 'प्रदान गरिएका प्रतिवेदन तथा चेतावनीमा उल्लेखित जिल्ला',
+    impactScientificExplanation: 'वैज्ञानिक व्याख्या',
+    impactSources: 'सन्दर्भ स्रोतहरू',
+    impactPublicationDateUnknown: 'प्रकाशन मिति उपलब्ध छैन'
   });
   Object.assign(strings.en, {
     communityNav: 'Community Reports',
@@ -1156,8 +1172,26 @@
       Array.isArray(caseStudy.timeline) && caseStudy.timeline.every((update) =>
         isValidImpactRecord(update) &&
         typeof update.title === 'string' && update.title.trim() &&
-        typeof update.description === 'string' && update.description.trim()
-      )
+        typeof update.description === 'string' && update.description.trim() &&
+        (update.timeLabel === undefined || typeof update.timeLabel === 'string')
+      ) &&
+      (caseStudy.overview === undefined || typeof caseStudy.overview === 'string') &&
+      (caseStudy.originArea === undefined || typeof caseStudy.originArea === 'string') &&
+      (caseStudy.scientificExplanation === undefined || typeof caseStudy.scientificExplanation === 'string') &&
+      (caseStudy.historical === undefined || typeof caseStudy.historical === 'boolean') &&
+      (caseStudy.riverCorridor === undefined || (
+        Array.isArray(caseStudy.riverCorridor) && caseStudy.riverCorridor.every((place) => typeof place === 'string')
+      )) &&
+      (caseStudy.affectedDistricts === undefined || (
+        Array.isArray(caseStudy.affectedDistricts) && caseStudy.affectedDistricts.every((district) => typeof district === 'string')
+      )) &&
+      (caseStudy.references === undefined || (
+        Array.isArray(caseStudy.references) && caseStudy.references.every((reference) =>
+          reference && typeof reference.title === 'string' && reference.title.trim() &&
+          safeImpactUrl(reference.url) &&
+          (reference.publishedAt === null || isValidImpactDate(reference.publishedAt))
+        )
+      ))
     );
   }
 
@@ -1256,6 +1290,31 @@
     return figure;
   }
 
+  function renderImpactReferences(caseStudy) {
+    if (!caseStudy.references?.length) return null;
+    const section = document.createElement('section');
+    section.className = 'impact-reference-list';
+    const heading = document.createElement('h4');
+    heading.textContent = strings[language].impactSources;
+    const list = document.createElement('ul');
+    caseStudy.references.forEach((reference) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = safeImpactUrl(reference.url);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = reference.title;
+      const publication = document.createElement('span');
+      publication.textContent = `${strings[language].impactPublicationDate}: ${
+        reference.publishedAt ? formatImpactDate(reference.publishedAt) : strings[language].impactPublicationDateUnknown
+      }`;
+      item.append(link, publication);
+      list.append(item);
+    });
+    section.append(heading, list);
+    return section;
+  }
+
   function renderImpactOverview(caseStudy) {
     const overview = $('#impact-case-overview');
     overview.replaceChildren();
@@ -1265,9 +1324,79 @@
     title.textContent = caseStudy ? caseStudy.title : strings[language].impactNoCaseTitle;
     const summary = document.createElement('p');
     if (caseStudy) {
+      if (caseStudy.historical) {
+        const historical = document.createElement('span');
+        historical.className = 'impact-historical-label';
+        historical.textContent = strings[language].impactHistorical;
+        heading.append(historical);
+      }
       summary.textContent = `${strings[language].impactDisasterType}: ${caseStudy.disasterType} · ${strings[language].impactEventDate}: ${formatImpactDate(caseStudy.eventDate)}`;
       const metadata = renderImpactMetadata(caseStudy);
-      heading.append(title, summary, metadata);
+      heading.append(title, summary);
+      if (caseStudy.overview) {
+        const overviewText = document.createElement('p');
+        overviewText.className = 'impact-overview-summary';
+        overviewText.textContent = caseStudy.overview;
+        heading.append(overviewText);
+      }
+      heading.append(metadata);
+      if (caseStudy.originArea) {
+        const origin = document.createElement('p');
+        origin.className = 'impact-origin-area';
+        const originLabel = document.createElement('strong');
+        originLabel.textContent = `${strings[language].impactOriginArea}: `;
+        origin.append(originLabel, document.createTextNode(caseStudy.originArea));
+        heading.append(origin);
+      }
+      if (caseStudy.riverCorridor?.length) {
+        const corridor = document.createElement('section');
+        corridor.className = 'impact-river-corridor';
+        const corridorHeading = document.createElement('h4');
+        corridorHeading.textContent = strings[language].impactRiverCorridor;
+        const route = document.createElement('div');
+        route.className = 'impact-river-route';
+        caseStudy.riverCorridor.forEach((river, index) => {
+          if (index) {
+            const arrow = document.createElement('span');
+            arrow.className = 'impact-river-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '→';
+            route.append(arrow);
+          }
+          const stop = document.createElement('span');
+          stop.className = 'impact-river-stop';
+          stop.textContent = river;
+          route.append(stop);
+        });
+        corridor.append(corridorHeading, route);
+        heading.append(corridor);
+      }
+      if (caseStudy.affectedDistricts?.length) {
+        const districts = document.createElement('section');
+        districts.className = 'impact-affected-districts';
+        const districtsHeading = document.createElement('h4');
+        districtsHeading.textContent = strings[language].impactAffectedDistricts;
+        const districtList = document.createElement('ul');
+        caseStudy.affectedDistricts.forEach((district) => {
+          const item = document.createElement('li');
+          item.textContent = district;
+          districtList.append(item);
+        });
+        districts.append(districtsHeading, districtList);
+        heading.append(districts);
+      }
+      if (caseStudy.scientificExplanation) {
+        const science = document.createElement('section');
+        science.className = 'impact-scientific-explanation';
+        const scienceHeading = document.createElement('h4');
+        scienceHeading.textContent = strings[language].impactScientificExplanation;
+        const explanation = document.createElement('p');
+        explanation.textContent = caseStudy.scientificExplanation;
+        science.append(scienceHeading, explanation);
+        heading.append(science);
+      }
+      const references = renderImpactReferences(caseStudy);
+      if (references) heading.append(references);
     } else {
       summary.textContent = strings[language].impactNoCases;
       const metadata = document.createElement('dl');
@@ -1406,7 +1535,9 @@
       title.textContent = update.title;
       const date = document.createElement('time');
       date.dateTime = update.incidentAt;
-      date.textContent = formatImpactDate(update.incidentAt);
+      date.textContent = update.timeLabel
+        ? `${formatImpactDate(update.incidentAt)} · ${update.timeLabel}`
+        : formatImpactDate(update.incidentAt);
       const description = document.createElement('p');
       description.textContent = update.description;
       item.append(date, title, description, renderImpactMetadata(update));
