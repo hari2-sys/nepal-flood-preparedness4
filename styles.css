@@ -62,6 +62,53 @@ body.lang-ne{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}.lang-ne .i
 @media(max-width:380px){.impact-dialog .impact-tracker-section{padding:13px}.impact-open-button{padding:8px 9px;font-size:10px}}
 .impact-historical-label{display:inline-flex;width:fit-content;margin-bottom:7px;padding:5px 8px;border-radius:20px;background:#edf0ee;color:#52686a;font-size:9px;font-weight:800}.impact-overview-copy>.impact-overview-summary{margin-top:10px;color:var(--ink)}.impact-origin-area{margin:10px 0 0;color:var(--ink);font-size:10px;line-height:1.55}.impact-origin-area strong{color:var(--green-dark)}.impact-river-corridor,.impact-affected-districts,.impact-scientific-explanation,.impact-reference-list{margin-top:12px}.impact-river-corridor h4,.impact-affected-districts h4,.impact-scientific-explanation h4,.impact-reference-list h4{margin:0;color:#40575b;font:700 10px Manrope,'Noto Sans Devanagari',sans-serif}.impact-river-route{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}.impact-river-stop{padding:6px 9px;border:1px solid #dfe9e2;border-radius:20px;background:#f3f8f3;color:var(--green-dark);font-size:10px;font-weight:800}.impact-river-arrow{color:#7b8b88;font-size:13px;font-weight:800}.impact-affected-districts ul{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 0;padding:0;list-style:none}.impact-affected-districts li{padding:5px 8px;border-radius:20px;background:#eef2f0;color:#40575b;font-size:9px;font-weight:700}.impact-scientific-explanation{padding:11px 12px;border-left:3px solid #8a7598;border-radius:0 8px 8px 0;background:#f6f3f7}.impact-scientific-explanation p{margin:5px 0 0;color:#43565a;font-size:10px;line-height:1.6}.impact-reference-list ul{display:grid;gap:6px;margin:7px 0 0;padding:0;list-style:none}.impact-reference-list li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #e8ede8;font-size:9px;line-height:1.45}.impact-reference-list a{color:var(--green-dark);font-weight:700;overflow-wrap:anywhere}.impact-reference-list li span{flex:none;color:var(--subtle);text-align:right}
 @media(max-width:480px){.impact-reference-list li{flex-direction:column;gap:3px}.impact-reference-list li span{text-align:left}}
+@media (min-width: 1024px) {
+  .impact-dialog{width:min(1280px,calc(100vw - 80px))}
+  .impact-dialog .impact-tracker-section{padding:32px 38px}
+  .impact-tracker-heading{gap:28px;margin-bottom:20px}
+  .impact-tracker-intro{max-width:850px;font-size:16px;line-height:1.7}
+  .impact-case-overview{gap:28px;padding:26px}
+  .impact-overview-copy h3{font-size:34px;line-height:1.2;letter-spacing:-.025em}
+  .impact-overview-copy>p,.impact-overview-copy>.impact-overview-summary{margin-top:12px;font-size:17px;line-height:1.7}
+  .impact-metadata{gap:11px 18px;margin-top:16px}
+  .impact-meta-item dt{color:#52686a;font-size:14px}
+  .impact-meta-item dd{font-size:15px;line-height:1.6}
+  .impact-tracker-state,.impact-empty-note,.impact-map-state{font-size:15px;line-height:1.7}
+  .impact-tracker-content{gap:20px;margin-top:20px}
+  .impact-panel{padding:22px}
+  .impact-panel-heading{margin-bottom:16px}
+  .impact-panel-heading .eyebrow{font-size:12px}
+  .impact-panel-heading h3{font-size:24px;line-height:1.3;letter-spacing:-.015em}
+  .impact-damage-grid{gap:12px}
+  .impact-damage-card{padding:16px}
+  .impact-damage-card h4,.impact-timeline-item h4{font-size:19px;line-height:1.4}
+  .impact-report-item{margin-top:14px;padding-top:13px}
+  .impact-report-item>p,.impact-timeline-item>p{margin-top:9px;font-size:16px;line-height:1.7}
+  .impact-metadata dd,.impact-media-card .impact-meta-item dd{font-size:14px}
+  .impact-cover-placeholder{min-height:180px;font-size:16px}
+  .impact-media-card{padding:14px}
+  .impact-media-card figcaption{font-size:14px;line-height:1.6}
+  .impact-map-state,.impact-map-state:not([hidden]){color:#52686a}
+  #impact-locations-map{height:380px}
+  .impact-timeline{gap:4px;padding-left:22px}
+  .impact-timeline-item{padding:7px 0 25px 18px}
+  .impact-timeline-item:before{left:-29px;width:11px;height:11px}
+  .impact-timeline-item>time{margin-bottom:7px;font-size:15px;line-height:1.5}
+  .impact-reference-list h4,.impact-river-corridor h4,.impact-affected-districts h4,.impact-scientific-explanation h4{font-size:18px;line-height:1.4}
+  .impact-reference-list ul{gap:8px;margin-top:10px}
+  .impact-reference-list li{padding:10px 0;font-size:15px;line-height:1.6}
+  .impact-reference-list li span{color:#52686a;font-size:14px}
+  .impact-reference-list a{font-size:15px}
+  .impact-origin-area,.impact-scientific-explanation p{font-size:16px;line-height:1.7}
+  .impact-river-route{gap:11px;margin-top:10px}
+  .impact-river-stop{padding:8px 12px;font-size:15px}
+  .impact-river-arrow{font-size:18px}
+  .impact-affected-districts ul{gap:9px;margin-top:10px}
+  .impact-affected-districts li{padding:7px 11px;font-size:14px}
+  .impact-historical-label{margin-bottom:10px;padding:7px 11px;font-size:13px}
+  .impact-case-picker{font-size:14px}
+  .impact-case-picker select{min-height:46px;font-size:15px}
+}
 .flood-alert-section{max-width:1124px;margin:18px auto 26px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.flood-alert-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}.flood-alert-heading h2{margin:5px 0 0;font:800 24px Manrope,'Noto Sans Devanagari',sans-serif;letter-spacing:-.04em}.flood-alert-intro{margin:6px 0 0;color:var(--muted);font-size:12px}.notification-controls{display:grid;justify-items:end;gap:7px;max-width:310px}.notification-status{margin:0;color:var(--muted);font-size:10px;text-align:right}.notification-button{border:1px solid #cfe0d4;border-radius:8px;padding:9px 12px;background:#edf6ef;color:var(--green-dark);font:700 11px 'DM Sans','Noto Sans Devanagari',sans-serif;cursor:pointer}.notification-button:hover:not(:disabled){background:#dceee0}.notification-button:disabled{opacity:.65;cursor:default}.notification-button:focus-visible{outline:3px solid #8cc9b3;outline-offset:3px}.flood-alert-overview{display:flex;align-items:center;gap:12px;margin:16px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fafbf9}.flood-overall-level{flex:none;padding:6px 10px;border-radius:99px;font-size:10px;font-weight:800}.flood-overall-level.normal,.alert-level.flood-level-normal{color:#17634f;background:#e6f4eb}.flood-overall-level.watch,.alert-level.flood-level-watch{color:#426d87;background:#eaf3f8}.flood-overall-level.warning,.alert-level.flood-level-warning{color:#93571b;background:#fff1dc}.flood-overall-level.danger,.alert-level.flood-level-danger{color:#a02f2b;background:#fce8e7}.flood-overall-level.unavailable{color:#68777a;background:#edf0ee}.flood-alert-overview p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.flood-alert-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.flood-alert-columns h3{margin:0 0 8px;font:700 14px Manrope,'Noto Sans Devanagari',sans-serif}.flood-alert-list{display:grid;gap:8px}.flood-alert-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcf9}.flood-alert-card .alert-level{grid-column:1;grid-row:1}.flood-alert-copy{min-width:0}.flood-alert-copy h4{margin:0 0 4px;font:700 12px Manrope,'Noto Sans Devanagari',sans-serif;overflow-wrap:anywhere}.flood-alert-copy p{margin:3px 0;color:var(--muted);font-size:10px;line-height:1.5}.flood-alert-copy .flood-alert-reading{font-weight:700;color:var(--ink)}.flood-alert-kind,.flood-alert-recent-label{display:block;margin-top:6px;color:#52686a;font-size:9px;font-weight:700}.flood-alert-source{display:inline-block;margin-top:5px;color:var(--green-dark);font-size:9px;font-weight:700}.flood-alert-card .alert-time{font-size:9px}.flood-alert-card.is-recent{background:#f8f9f7}.flood-alert-caveat{margin:14px 0 0;color:var(--subtle);font-size:10px;line-height:1.6}.lang-ne .flood-alert-heading h2,.lang-ne .flood-alert-columns h3,.lang-ne .flood-alert-copy h4{font-family:'Noto Sans Devanagari',sans-serif;letter-spacing:0}
 @media(max-width:1200px){.flood-alert-section{margin-left:28px;margin-right:28px}}
 @media(max-width:760px){.flood-alert-section{margin:0 18px 22px;padding:17px}.flood-alert-heading{flex-direction:column;gap:13px}.flood-alert-heading h2{font-size:21px}.notification-controls{justify-items:start;max-width:none}.notification-status{text-align:left}.flood-alert-overview{align-items:flex-start;flex-direction:column;gap:7px}.flood-alert-columns{grid-template-columns:1fr;gap:14px}.flood-alert-card{grid-template-columns:auto minmax(0,1fr);gap:8px}.flood-alert-card .alert-time{grid-column:2;grid-row:1;text-align:right}.flood-alert-copy{grid-column:1/-1}.lang-ne .flood-alert-columns h3{font-size:13px}}
