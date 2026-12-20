@@ -1,3 +1,232 @@
 {
-  "cases": []
+  "cases": [
+    {
+      "id": "2026-rasuwa-bhotekoshi-flash-flood",
+      "title": "2026 Rasuwa–Bhotekoshi Flash Flood",
+      "location": "Upper Bhote Koshi watershed, near the Nepal–China border, Rasuwa, Nepal",
+      "eventDate": "2026-08-26",
+      "disasterType": "Ice-rock avalanche and debris-laden flash flood",
+      "source": "The Kathmandu Post",
+      "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+      "publishedAt": "2026-08-27",
+      "incidentAt": "2026-08-26T08:37:00+05:45",
+      "verificationStatus": "verified",
+      "historical": true,
+      "overview": "On 26 August 2026, a massive ice-rock avalanche in the upper Bhote Koshi watershed triggered a debris flow and flash flood. The moving mass collected rocks, ice, soil, sediment and water as it travelled downstream. It entered Nepal near Rasuwagadhi and moved through the Bhote Koshi and Trishuli river systems towards the Narayani, causing destruction to settlements, infrastructure and livelihoods along the river corridor.",
+      "originArea": "Upper Bhote Koshi watershed near the Lhende River, approximately 20 km upstream of Rasuwagadhi.",
+      "riverCorridor": [
+        "Bhote Koshi",
+        "Trishuli",
+        "Narayani"
+      ],
+      "affectedDistricts": [
+        "Rasuwa",
+        "Nuwakot",
+        "Dhading",
+        "Gorkha",
+        "Chitwan"
+      ],
+      "scientificExplanation": "Preliminary scientific assessments identify a major ice-rock mass failure as the primary trigger. The detached material moved rapidly downslope and transformed into a highly destructive debris flow. This was not an ordinary rainfall-driven flood. This explanation is preliminary; a temporary-dam mechanism is not presented here as an established finding.",
+      "references": [
+        {
+          "title": "NDRRMA — Rasuwa Flood Situation Report (temporary English report 01)",
+          "url": "https://ndrrma.gov.np/mediafiles/publications/Rasuwa_Flood_SitRep_Temp_ENG_01_01092026.pdf",
+          "publishedAt": null
+        },
+        {
+          "title": "The Kathmandu Post — How the Bhotekoshi flood unfolded over 10 hours",
+          "url": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27"
+        },
+        {
+          "title": "PreventionWeb — Rapid analysis report: scientific anatomy of the 26 August 2026 Bhotekoshi flood",
+          "url": "https://www.preventionweb.net/publication/documents-and-publications/rapid-analysis-report-scientific-anatomy-26-august-2026-bhotekoshi-flood",
+          "publishedAt": null
+        },
+        {
+          "title": "NSET — Rasuwa Flood",
+          "url": "https://nset.org.np/disaster/rasuwa-flood/",
+          "publishedAt": null
+        }
+      ],
+      "coverMedia": null,
+      "damage": {
+        "houses": [],
+        "roads": [],
+        "bridges": [],
+        "schools": [],
+        "hospitals": [],
+        "communities": []
+      },
+      "gallery": [],
+      "locations": [],
+      "timeline": [
+        {
+          "title": "Seismic signal recorded near the source area",
+          "description": "A seismic signal was recorded near the source area.",
+          "timeLabel": "8:37 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T08:37:00+05:45",
+          "location": "Upper Bhote Koshi source area, Rasuwa",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Last recorded Syabrubesi river level",
+          "description": "The last recorded river-level reading at Syabrubesi was 1.62 metres.",
+          "timeLabel": "8:40 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T08:40:00+05:45",
+          "location": "Syabrubesi monitoring station, Rasuwa",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Syabrubesi station stopped transmitting",
+          "description": "The Syabrubesi monitoring station stopped transmitting.",
+          "timeLabel": "8:50 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T08:50:00+05:45",
+          "location": "Syabrubesi monitoring station, Rasuwa",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Authorities received information about the incoming flood",
+          "description": "Authorities received information about a major flood entering the Bhote Koshi from the Tibetan side.",
+          "timeLabel": "9:05 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T09:05:00+05:45",
+          "location": "Bhote Koshi near the Nepal–China border",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "SMS warnings sent along affected river corridors",
+          "description": "SMS warnings were sent to residents along the affected river corridors.",
+          "timeLabel": "9:15–9:16 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T09:15:00+05:45",
+          "location": "Affected river corridors downstream of the Nepal–China border",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Betrawati station stopped transmitting",
+          "description": "The Betrawati monitoring station stopped transmitting.",
+          "timeLabel": "9:20 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T09:20:00+05:45",
+          "location": "Betrawati monitoring station",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Authorities anticipated the flood near Dhading–Galchhi and Muglin",
+          "description": "Authorities anticipated the flood reaching the Dhading–Galchhi area and moving towards Muglin.",
+          "timeLabel": "10:28 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T10:28:00+05:45",
+          "location": "Dhading–Galchhi area towards Muglin",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Phurke (Malekhu) station crossed its danger level",
+          "description": "The Phurke (Malekhu) monitoring station crossed its danger level.",
+          "timeLabel": "11:26 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T11:26:00+05:45",
+          "location": "Phurke (Malekhu) monitoring station",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Phurke river bridge and other structures swept away",
+          "description": "The Phurke river bridge and other structures were swept away.",
+          "timeLabel": "11:43 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T11:43:00+05:45",
+          "location": "Phurke river bridge area",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Floodwaters reached Malekhu",
+          "description": "Floodwaters reached the Malekhu area.",
+          "timeLabel": "11:50 AM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T11:50:00+05:45",
+          "location": "Malekhu area",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Flood passed Muglin; further warnings issued",
+          "description": "Authorities confirmed that the flood had passed Muglin and issued further warnings downstream.",
+          "timeLabel": "1:00 PM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T13:00:00+05:45",
+          "location": "Muglin and downstream river corridor",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Kalikhola station crossed its danger level",
+          "description": "The Kalikhola monitoring station crossed its danger level.",
+          "timeLabel": "2:14 PM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T14:14:00+05:45",
+          "location": "Kalikhola monitoring station",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Flood reached Narayani–Devghat",
+          "description": "The flood reached the Narayani–Devghat area.",
+          "timeLabel": "3:20 PM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T15:20:00+05:45",
+          "location": "Narayani–Devghat area",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Devghat recorded its peak water level",
+          "description": "Devghat recorded a peak water level of 6.57 metres.",
+          "timeLabel": "4:00 PM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T16:00:00+05:45",
+          "location": "Devghat monitoring station",
+          "verificationStatus": "verified"
+        },
+        {
+          "title": "Devghat water level had fallen",
+          "description": "The water level at Devghat had fallen to approximately 4 metres.",
+          "timeLabel": "6:30 PM",
+          "source": "The Kathmandu Post",
+          "sourceUrl": "https://kathmandupost.com/national/2026/08/27/how-the-bhotekoshi-flood-unfolded-over-10-hours",
+          "publishedAt": "2026-08-27",
+          "incidentAt": "2026-08-26T18:30:00+05:45",
+          "location": "Devghat monitoring station",
+          "verificationStatus": "verified"
+        }
+      ]
+    }
+  ]
 }

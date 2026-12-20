@@ -141,9 +141,31 @@ test('community reporting and disaster impact tracking open in separate dialogs'
   assert.match(app, /impactNoMedia:/);
 });
 
-test('disaster impact tracker starts without fabricated case data', () => {
+test('Stage 1 Bhotekoshi case includes sourced timeline and leaves damage and media stages empty', () => {
   const tracker = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/disaster-impact-cases.json'), 'utf8'));
-  assert.deepEqual(tracker, { cases: [] });
+  assert.equal(tracker.cases.length, 1);
+  const [caseStudy] = tracker.cases;
+  assert.equal(caseStudy.id, '2026-rasuwa-bhotekoshi-flash-flood');
+  assert.equal(caseStudy.eventDate, '2026-08-26');
+  assert.equal(caseStudy.historical, true);
+  assert.deepEqual(caseStudy.riverCorridor, ['Bhote Koshi', 'Trishuli', 'Narayani']);
+  assert.deepEqual(caseStudy.affectedDistricts, ['Rasuwa', 'Nuwakot', 'Dhading', 'Gorkha', 'Chitwan']);
+  assert.equal(caseStudy.timeline.length, 15);
+  const eventTimes = caseStudy.timeline.map((update) => Date.parse(update.incidentAt));
+  assert.ok(eventTimes.every((time, index) => index === 0 || time >= eventTimes[index - 1]));
+  assert.ok(caseStudy.timeline.every((update) =>
+    update.verificationStatus === 'verified' &&
+    update.source === 'The Kathmandu Post' &&
+    update.publishedAt === '2026-08-27' &&
+    update.incidentAt.startsWith('2026-08-26T')
+  ));
+  assert.equal(caseStudy.references.length, 4);
+  assert.equal(caseStudy.references.find((reference) => reference.title.startsWith('The Kathmandu Post')).publishedAt, '2026-08-27');
+  assert.ok(caseStudy.references.filter((reference) => !reference.publishedAt).length > 0);
+  assert.deepEqual(Object.values(caseStudy.damage), [[], [], [], [], [], []]);
+  assert.equal(caseStudy.coverMedia, null);
+  assert.deepEqual(caseStudy.gallery, []);
+  assert.deepEqual(caseStudy.locations, []);
 });
 
 test('community report validation rejects spoofed statuses, unsafe locations and missing locations', () => {
