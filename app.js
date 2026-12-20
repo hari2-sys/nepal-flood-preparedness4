@@ -2979,6 +2979,9 @@
   $('#open-community-dialog').addEventListener('click', () => {
     $('#community-dialog').showModal();
     loadCommunityReports();
+  });
+  $('#open-impact-dialog').addEventListener('click', () => {
+    $('#impact-dialog').showModal();
     renderDisasterImpactTracker();
     window.setTimeout(() => impactMap && impactMap.invalidateSize(), 0);
   });
@@ -2989,6 +2992,10 @@
   $('#close-community-dialog').addEventListener('click', () => $('#community-dialog').close());
   $('#community-dialog').addEventListener('click', (event) => {
     if (event.target === $('#community-dialog')) $('#community-dialog').close();
+  });
+  $('#close-impact-dialog').addEventListener('click', () => $('#impact-dialog').close());
+  $('#impact-dialog').addEventListener('click', (event) => {
+    if (event.target === $('#impact-dialog')) $('#impact-dialog').close();
   });
   $('#community-dialog').addEventListener('close', () => {
     if (closingCommunityDialogForPin) {

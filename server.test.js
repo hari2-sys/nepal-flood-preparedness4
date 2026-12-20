@@ -108,13 +108,16 @@ test('health facilities open the hospital list in a separate dialog', () => {
   assert.doesNotMatch(html, /href="#hospitals"/);
 });
 
-test('community reporting opens below Health Facilities and stays separate from the page scroll', () => {
+test('community reporting and disaster impact tracking open in separate dialogs', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const mainStart = html.indexOf('<main id="home">');
   const communityDialog = html.indexOf('<dialog class="emergency-dialog community-dialog" id="community-dialog"');
   assert.notEqual(communityDialog, -1);
   assert.ok(communityDialog < mainStart);
-  assert.match(html, /id="open-hospital-dialog"[\s\S]*?id="open-community-dialog"/);
+  const directoryActions = html.match(/<div class="directory-actions">([\s\S]*?)<\/div>/)?.[1] || '';
+  const communityButtonIndex = directoryActions.indexOf('id="open-community-dialog"');
+  const impactButtonIndex = directoryActions.indexOf('id="open-impact-dialog"');
+  assert.ok(communityButtonIndex >= 0 && impactButtonIndex > communityButtonIndex);
   assert.match(html, /id="reporter-name"/);
   assert.match(html, /id="incident-type"/);
   assert.match(html, /id="report-district"/);
@@ -124,15 +127,15 @@ test('community reporting opens below Health Facilities and stays separate from 
   assert.match(html, /id="report-description"/);
   assert.match(html, /id="report-photo"/);
   assert.match(html, /Community reports are not official DHM or BIPAD warnings/);
-  const reportList = html.indexOf('<div id="community-report-list" class="community-report-list"></div>');
-  const impactTracker = html.indexOf('<section class="impact-tracker-section" aria-labelledby="impact-tracker-title">');
-  const dialogEnd = html.indexOf('</dialog>', impactTracker);
-  assert.ok(reportList < impactTracker && impactTracker < dialogEnd);
-  assert.match(html, /id="impact-case-select"/);
-  assert.match(html, /id="impact-damage-grid"/);
-  assert.match(html, /id="impact-media-gallery"/);
-  assert.match(html, /id="impact-locations-map"/);
-  assert.match(html, /id="impact-timeline"/);
+  const communityDialogEnd = html.indexOf('</dialog>', communityDialog);
+  const impactDialog = html.indexOf('<dialog class="emergency-dialog impact-dialog" id="impact-dialog"');
+  const impactDialogEnd = html.indexOf('</dialog>', impactDialog);
+  assert.ok(communityDialogEnd < impactDialog && impactDialogEnd < mainStart);
+  assert.doesNotMatch(html.slice(communityDialog, communityDialogEnd), /impact-tracker-section/);
+  assert.match(html.slice(impactDialog, impactDialogEnd), /id="close-impact-dialog"/);
+  for (const id of ['impact-case-select', 'impact-damage-grid', 'impact-media-gallery', 'impact-locations-map', 'impact-timeline']) {
+    assert.match(html.slice(impactDialog, impactDialogEnd), new RegExp(`id="${id}"`));
+  }
   const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
   assert.match(app, /impactNoCases:/);
   assert.match(app, /impactNoMedia:/);

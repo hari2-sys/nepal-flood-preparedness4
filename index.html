@@ -31,6 +31,7 @@
           <button type="button" class="emergency-open-button" id="open-emergency-dialog" data-i18n="emergencyLink">Emergency contacts</button>
           <button type="button" class="hospital-open-button" id="open-hospital-dialog" data-i18n="hospitalNav">Health Facilities</button>
           <button type="button" class="community-open-button" id="open-community-dialog" data-i18n="communityNav">Community Reports</button>
+          <button type="button" class="impact-open-button" id="open-impact-dialog" data-i18n="impactTrackerTitle">Disaster Impact Tracker</button>
         </div>
         <a class="nav-link" href="#prepare" data-i18n="prepareLink">Prepare</a>
         <a class="nav-link" href="#sources" data-i18n="sourcesLink">Information sources</a>
@@ -137,6 +138,9 @@
         <p id="community-reports-state" class="community-reports-state" role="status" aria-live="polite" data-i18n="reportsLoading">Loading community reports…</p>
         <div id="community-report-list" class="community-report-list"></div>
       </section>
+    </dialog>
+
+    <dialog class="emergency-dialog impact-dialog" id="impact-dialog" aria-labelledby="impact-tracker-title">
       <section class="impact-tracker-section" aria-labelledby="impact-tracker-title">
         <div class="impact-tracker-heading">
           <div>
@@ -144,10 +148,13 @@
             <h2 id="impact-tracker-title" data-i18n="impactTrackerTitle">Disaster Impact Tracker</h2>
             <p class="impact-tracker-intro" data-i18n="impactTrackerIntro">Documented disaster impacts with sources, dates and verification status. Empty sections are placeholders, not evidence that no impact occurred.</p>
           </div>
-          <label class="impact-case-picker" id="impact-case-picker" hidden>
-            <span data-i18n="impactSelectCase">Disaster case study</span>
-            <select id="impact-case-select"></select>
-          </label>
+          <div class="impact-dialog-actions">
+            <label class="impact-case-picker" id="impact-case-picker" hidden>
+              <span data-i18n="impactSelectCase">Disaster case study</span>
+              <select id="impact-case-select"></select>
+            </label>
+            <button type="button" class="emergency-dialog-close" id="close-impact-dialog" data-i18n="emergencyClose">Close</button>
+          </div>
         </div>
         <p id="impact-tracker-state" class="impact-tracker-state" role="status" aria-live="polite" data-i18n="impactLoading">Loading disaster case studies…</p>
         <div class="impact-tracker-content" id="impact-tracker-content">
