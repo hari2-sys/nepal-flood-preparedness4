@@ -411,6 +411,92 @@
     notificationRequestFailed: 'नोटिफिकेसन अनुमति माग्न सकिएन।'
   });
   Object.assign(strings.en, {
+    impactTrackerEyebrow: 'DISASTER IMPACT TRACKER',
+    impactTrackerTitle: 'Disaster Impact Tracker',
+    impactTrackerIntro: 'Documented disaster impacts with sources, dates and verification status. Empty sections are placeholders, not evidence that no impact occurred.',
+    impactSelectCase: 'Disaster case study',
+    impactLoading: 'Loading disaster case studies…',
+    impactUnavailable: 'Disaster case studies could not be loaded. Please try again later.',
+    impactNoCases: 'No verified disaster case studies have been added yet. The sections below are placeholders; this does not mean no damage or impact occurred.',
+    impactNoCaseTitle: 'No case study available',
+    impactPlaceholder: 'Placeholder — awaiting sourced information',
+    impactLocation: 'Location',
+    impactEventDate: 'Event date',
+    impactDisasterType: 'Disaster type',
+    impactSource: 'Source',
+    impactPublicationDate: 'Publication date',
+    impactIncidentDate: 'Incident date',
+    impactVerification: 'Verification status',
+    impactVerified: 'Verified',
+    impactUnverified: 'Unverified',
+    impactOutdated: 'Outdated',
+    impactDamageEyebrow: 'DOCUMENTED IMPACT',
+    impactDamageTitle: 'Reported damage & affected communities',
+    impactHouses: 'Houses',
+    impactRoads: 'Roads',
+    impactBridges: 'Bridges',
+    impactSchools: 'Schools',
+    impactHospitals: 'Hospitals',
+    impactCommunities: 'Affected communities',
+    impactNoReports: 'No sourced reports have been added. This does not mean no impact occurred.',
+    impactGalleryEyebrow: 'VISUAL RECORD',
+    impactGalleryTitle: 'Photo & video gallery',
+    impactNoMedia: 'No sourced photos or videos have been added. No placeholder media is shown.',
+    impactMapEyebrow: 'AFFECTED LOCATIONS',
+    impactMapTitle: 'Impact map',
+    impactMapWaiting: 'Map locations will appear only when supplied by a source.',
+    impactMapUnavailable: 'The map library is unavailable.',
+    impactMapNoLocations: 'No sourced coordinates are available for this case.',
+    impactTimelineEyebrow: 'EVENT HISTORY',
+    impactTimelineTitle: 'Timeline of important updates',
+    impactNoTimeline: 'No sourced timeline updates have been added.',
+    impactMediaAlt: 'Disaster impact documentation',
+    impactSourceLink: 'View source'
+  });
+  Object.assign(strings.ne, {
+    impactTrackerEyebrow: 'विपद् प्रभाव अनुगमन',
+    impactTrackerTitle: 'विपद् प्रभाव अनुगमन',
+    impactTrackerIntro: 'स्रोत, मिति र पुष्टि अवस्थासहित विपद्का अभिलेखित प्रभाव। खाली खण्डहरू नमुना हुन्, प्रभाव नभएको प्रमाण होइनन्।',
+    impactSelectCase: 'विपद् अध्ययन',
+    impactLoading: 'विपद् अध्ययनहरू लोड हुँदैछन्…',
+    impactUnavailable: 'विपद् अध्ययनहरू लोड गर्न सकिएन। कृपया पछि पुनः प्रयास गर्नुहोस्।',
+    impactNoCases: 'अहिलेसम्म पुष्टि भएका विपद् अध्ययन थपिएका छैनन्। तलका खण्डहरू नमुना हुन्; यसको अर्थ क्षति वा प्रभाव भएन भन्ने होइन।',
+    impactNoCaseTitle: 'अध्ययन उपलब्ध छैन',
+    impactPlaceholder: 'नमुना — स्रोतसहितको जानकारी प्रतीक्षामा',
+    impactLocation: 'स्थान',
+    impactEventDate: 'घटना मिति',
+    impactDisasterType: 'विपद्को प्रकार',
+    impactSource: 'स्रोत',
+    impactPublicationDate: 'प्रकाशन मिति',
+    impactIncidentDate: 'घटना मिति',
+    impactVerification: 'पुष्टि अवस्था',
+    impactVerified: 'पुष्टि भएको',
+    impactUnverified: 'अपुष्ट',
+    impactOutdated: 'पुरानो',
+    impactDamageEyebrow: 'अभिलेखित प्रभाव',
+    impactDamageTitle: 'क्षति प्रतिवेदन तथा प्रभावित समुदाय',
+    impactHouses: 'घरहरू',
+    impactRoads: 'सडकहरू',
+    impactBridges: 'पुलहरू',
+    impactSchools: 'विद्यालयहरू',
+    impactHospitals: 'अस्पतालहरू',
+    impactCommunities: 'प्रभावित समुदाय',
+    impactNoReports: 'स्रोतसहितका प्रतिवेदन थपिएका छैनन्। यसको अर्थ प्रभाव भएन भन्ने होइन।',
+    impactGalleryEyebrow: 'दृश्य अभिलेख',
+    impactGalleryTitle: 'तस्बिर तथा भिडियो सङ्ग्रह',
+    impactNoMedia: 'स्रोतसहितका तस्बिर वा भिडियो थपिएका छैनन्। नमुना मिडिया देखाइएको छैन।',
+    impactMapEyebrow: 'प्रभावित स्थानहरू',
+    impactMapTitle: 'प्रभाव नक्सा',
+    impactMapWaiting: 'स्रोतले स्थान उपलब्ध गराएपछि मात्र नक्सामा देखाइनेछ।',
+    impactMapUnavailable: 'नक्सा लाइब्रेरी उपलब्ध छैन।',
+    impactMapNoLocations: 'यस अध्ययनका लागि स्रोतसहितका निर्देशाङ्क उपलब्ध छैनन्।',
+    impactTimelineEyebrow: 'घटनाको इतिहास',
+    impactTimelineTitle: 'महत्त्वपूर्ण अद्यावधिकको समयरेखा',
+    impactNoTimeline: 'स्रोतसहितका समयरेखा अद्यावधिक थपिएका छैनन्।',
+    impactMediaAlt: 'विपद् प्रभावको अभिलेख',
+    impactSourceLink: 'स्रोत हेर्नुहोस्'
+  });
+  Object.assign(strings.en, {
     communityNav: 'Community Reports',
     communityMapLegend: 'Unverified community report',
     communityEyebrow: 'COMMUNITY INCIDENT REPORTS',
@@ -649,6 +735,11 @@
   let communityReports = [];
   let communityReportsFailed = false;
   let communityReportRequestId = 0;
+  let disasterImpactCases = [];
+  let disasterImpactCasesFailed = false;
+  let selectedImpactCaseId = '';
+  let impactMap = null;
+  let impactLocationLayer = null;
   let communityFormStateKey = 'reportFormReady';
   let reportPinPicking = false;
   let closingCommunityDialogForPin = false;
@@ -690,6 +781,7 @@
     }
     renderCommunityReports();
     renderCommunityMapMarkers();
+    renderDisasterImpactTracker();
     document.querySelectorAll('[data-language]').forEach((button) => {
       const active = button.dataset.language === language;
       button.classList.toggle('is-active', active);
@@ -1004,6 +1096,372 @@
       }
       list.append(card);
     });
+  }
+
+  const impactDamageCategories = [
+    ['houses', 'impactHouses'],
+    ['roads', 'impactRoads'],
+    ['bridges', 'impactBridges'],
+    ['schools', 'impactSchools'],
+    ['hospitals', 'impactHospitals'],
+    ['communities', 'impactCommunities']
+  ];
+  const impactVerificationKeys = {
+    verified: 'impactVerified',
+    unverified: 'impactUnverified',
+    outdated: 'impactOutdated'
+  };
+
+  function isValidImpactDate(value) {
+    return typeof value === 'string' && value.trim() !== '' && Number.isFinite(Date.parse(value));
+  }
+
+  function isValidImpactRecord(record) {
+    return Boolean(record && typeof record === 'object' &&
+      typeof record.source === 'string' && record.source.trim() &&
+      isValidImpactDate(record.publishedAt) &&
+      isValidImpactDate(record.incidentAt) &&
+      typeof record.location === 'string' && record.location.trim() &&
+      Object.prototype.hasOwnProperty.call(impactVerificationKeys, record.verificationStatus));
+  }
+
+  function isValidImpactMedia(media) {
+    return Boolean(media && isValidImpactRecord(media) &&
+      ['image', 'video'].includes(media.kind) &&
+      typeof media.url === 'string' && safeImpactUrl(media.url));
+  }
+
+  function isValidImpactCase(caseStudy) {
+    return Boolean(caseStudy && typeof caseStudy === 'object' &&
+      typeof caseStudy.id === 'string' && caseStudy.id.trim() &&
+      typeof caseStudy.title === 'string' && caseStudy.title.trim() &&
+      typeof caseStudy.location === 'string' && caseStudy.location.trim() &&
+      isValidImpactDate(caseStudy.eventDate) &&
+      typeof caseStudy.disasterType === 'string' && caseStudy.disasterType.trim() &&
+      isValidImpactRecord(caseStudy) &&
+      (caseStudy.coverMedia === null || isValidImpactMedia(caseStudy.coverMedia)) &&
+      caseStudy.damage && impactDamageCategories.every(([category]) =>
+        Array.isArray(caseStudy.damage[category]) &&
+        caseStudy.damage[category].every((report) =>
+          isValidImpactRecord(report) && typeof report.description === 'string' && report.description.trim()
+        )
+      ) &&
+      Array.isArray(caseStudy.gallery) && caseStudy.gallery.every(isValidImpactMedia) &&
+      Array.isArray(caseStudy.locations) && caseStudy.locations.every((location) =>
+        isValidImpactRecord(location) &&
+        typeof location.label === 'string' && location.label.trim() &&
+        Number.isFinite(location.latitude) && location.latitude >= -90 && location.latitude <= 90 &&
+        Number.isFinite(location.longitude) && location.longitude >= -180 && location.longitude <= 180
+      ) &&
+      Array.isArray(caseStudy.timeline) && caseStudy.timeline.every((update) =>
+        isValidImpactRecord(update) &&
+        typeof update.title === 'string' && update.title.trim() &&
+        typeof update.description === 'string' && update.description.trim()
+      )
+    );
+  }
+
+  function formatImpactDate(value) {
+    return new Date(value).toLocaleDateString(language === 'ne' ? 'ne-NP' : 'en-NP', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC'
+    });
+  }
+
+  function safeImpactUrl(value) {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    try {
+      const url = new URL(value, window.location.origin);
+      return url.protocol === 'https:' || url.origin === window.location.origin ? url.href : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function impactMetaValue(label, value, className = '') {
+    const item = document.createElement('div');
+    item.className = 'impact-meta-item';
+    const term = document.createElement('dt');
+    term.textContent = strings[language][label];
+    const detail = document.createElement('dd');
+    if (className) detail.className = className;
+    detail.textContent = value;
+    item.append(term, detail);
+    return item;
+  }
+
+  function renderImpactMetadata(record) {
+    const metadata = document.createElement('dl');
+    metadata.className = 'impact-metadata';
+    metadata.append(impactMetaValue('impactLocation', record.location));
+
+    const sourceItem = document.createElement('div');
+    sourceItem.className = 'impact-meta-item';
+    const sourceTerm = document.createElement('dt');
+    sourceTerm.textContent = strings[language].impactSource;
+    const sourceDetail = document.createElement('dd');
+    const sourceUrl = safeImpactUrl(record.sourceUrl);
+    if (sourceUrl) {
+      const link = document.createElement('a');
+      link.href = sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = record.source;
+      sourceDetail.append(link);
+    } else {
+      sourceDetail.textContent = record.source;
+    }
+    sourceItem.append(sourceTerm, sourceDetail);
+    metadata.append(sourceItem);
+
+    metadata.append(
+      impactMetaValue('impactPublicationDate', formatImpactDate(record.publishedAt)),
+      impactMetaValue('impactIncidentDate', formatImpactDate(record.incidentAt))
+    );
+    const statusKey = impactVerificationKeys[record.verificationStatus];
+    metadata.append(impactMetaValue(
+      'impactVerification',
+      strings[language][statusKey],
+      `impact-verification-status ${record.verificationStatus}`
+    ));
+    return metadata;
+  }
+
+  function renderImpactMedia(media) {
+    const figure = document.createElement('figure');
+    figure.className = 'impact-media-card';
+    const mediaUrl = safeImpactUrl(media.url);
+    if (mediaUrl) {
+      if (media.kind === 'video') {
+        const video = document.createElement('video');
+        video.src = mediaUrl;
+        video.controls = true;
+        video.preload = 'metadata';
+        video.setAttribute('aria-label', media.caption || strings[language].impactMediaAlt);
+        figure.append(video);
+      } else {
+        const image = document.createElement('img');
+        image.src = mediaUrl;
+        image.alt = media.caption || strings[language].impactMediaAlt;
+        image.loading = 'lazy';
+        figure.append(image);
+      }
+    }
+    const caption = document.createElement('figcaption');
+    caption.textContent = media.caption || strings[language].impactMediaAlt;
+    caption.append(renderImpactMetadata(media));
+    figure.append(caption);
+    return figure;
+  }
+
+  function renderImpactOverview(caseStudy) {
+    const overview = $('#impact-case-overview');
+    overview.replaceChildren();
+    const heading = document.createElement('div');
+    heading.className = 'impact-overview-copy';
+    const title = document.createElement('h3');
+    title.textContent = caseStudy ? caseStudy.title : strings[language].impactNoCaseTitle;
+    const summary = document.createElement('p');
+    if (caseStudy) {
+      summary.textContent = `${strings[language].impactDisasterType}: ${caseStudy.disasterType} · ${strings[language].impactEventDate}: ${formatImpactDate(caseStudy.eventDate)}`;
+      const metadata = renderImpactMetadata(caseStudy);
+      heading.append(title, summary, metadata);
+    } else {
+      summary.textContent = strings[language].impactNoCases;
+      const metadata = document.createElement('dl');
+      metadata.className = 'impact-metadata';
+      [
+        ['impactLocation', 'impactPlaceholder'],
+        ['impactSource', 'impactPlaceholder'],
+        ['impactPublicationDate', 'impactPlaceholder'],
+        ['impactIncidentDate', 'impactPlaceholder'],
+        ['impactVerification', 'impactPlaceholder']
+      ].forEach(([label, placeholder]) => {
+        metadata.append(impactMetaValue(label, strings[language][placeholder]));
+      });
+      heading.append(title, summary, metadata);
+    }
+    overview.append(heading);
+    if (caseStudy && caseStudy.coverMedia) {
+      overview.append(renderImpactMedia(caseStudy.coverMedia));
+    } else {
+      const coverPlaceholder = document.createElement('p');
+      coverPlaceholder.className = 'impact-cover-placeholder';
+      coverPlaceholder.textContent = strings[language].impactPlaceholder;
+      overview.append(coverPlaceholder);
+    }
+  }
+
+  function renderImpactDamage(caseStudy) {
+    const grid = $('#impact-damage-grid');
+    grid.replaceChildren();
+    impactDamageCategories.forEach(([category, label]) => {
+      const section = document.createElement('article');
+      section.className = 'impact-damage-card';
+      const heading = document.createElement('h4');
+      heading.textContent = strings[language][label];
+      section.append(heading);
+      const reports = caseStudy ? caseStudy.damage[category] : [];
+      if (!reports.length) {
+        const empty = document.createElement('p');
+        empty.className = 'impact-empty-note';
+        empty.textContent = strings[language].impactNoReports;
+        section.append(empty);
+      } else {
+        reports.forEach((report) => {
+          const item = document.createElement('div');
+          item.className = 'impact-report-item';
+          const description = document.createElement('p');
+          description.textContent = report.description;
+          item.append(description, renderImpactMetadata(report));
+          section.append(item);
+        });
+      }
+      grid.append(section);
+    });
+  }
+
+  function renderImpactGallery(caseStudy) {
+    const gallery = $('#impact-media-gallery');
+    gallery.replaceChildren();
+    const mediaItems = caseStudy ? caseStudy.gallery : [];
+    if (!mediaItems.length) {
+      const empty = document.createElement('p');
+      empty.className = 'impact-empty-note';
+      empty.textContent = strings[language].impactNoMedia;
+      gallery.append(empty);
+      return;
+    }
+    mediaItems.forEach((media) => gallery.append(renderImpactMedia(media)));
+  }
+
+  function renderImpactMap(caseStudy) {
+    const locations = caseStudy ? caseStudy.locations : [];
+    const mapElement = $('#impact-locations-map');
+    const mapState = $('#impact-map-state');
+    if (!locations.length) {
+      mapElement.hidden = true;
+      mapState.hidden = false;
+      mapState.textContent = strings[language].impactMapNoLocations;
+      if (impactMap) window.setTimeout(() => impactMap.invalidateSize(), 0);
+      return;
+    }
+    if (!window.L) {
+      mapElement.hidden = true;
+      mapState.hidden = false;
+      mapState.textContent = strings[language].impactMapUnavailable;
+      return;
+    }
+    mapElement.hidden = false;
+    mapState.hidden = true;
+    if (!impactMap) {
+      const first = locations[0];
+      impactMap = window.L.map(mapElement, { scrollWheelZoom: false }).setView(
+        [first.latitude, first.longitude],
+        locations.length === 1 ? 8 : 6
+      );
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+      }).addTo(impactMap);
+      impactLocationLayer = window.L.layerGroup().addTo(impactMap);
+    }
+    impactLocationLayer.clearLayers();
+    const markers = locations.map((location) => {
+      const marker = window.L.marker([location.latitude, location.longitude]).addTo(impactLocationLayer);
+      const popup = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = location.label;
+      popup.append(title, renderImpactMetadata(location));
+      marker.bindPopup(popup);
+      return marker;
+    });
+    if (markers.length > 1) {
+      impactMap.fitBounds(window.L.featureGroup(markers).getBounds(), { padding: [20, 20], maxZoom: 10 });
+    } else {
+      impactMap.setView([locations[0].latitude, locations[0].longitude], 8);
+    }
+    window.setTimeout(() => impactMap.invalidateSize(), 0);
+  }
+
+  function renderImpactTimeline(caseStudy) {
+    const timeline = $('#impact-timeline');
+    timeline.replaceChildren();
+    const updates = caseStudy ? [...caseStudy.timeline].sort(
+      (left, right) => Date.parse(left.incidentAt) - Date.parse(right.incidentAt)
+    ) : [];
+    if (!updates.length) {
+      const empty = document.createElement('li');
+      empty.className = 'impact-empty-note';
+      empty.textContent = strings[language].impactNoTimeline;
+      timeline.append(empty);
+      return;
+    }
+    updates.forEach((update) => {
+      const item = document.createElement('li');
+      item.className = 'impact-timeline-item';
+      const title = document.createElement('h4');
+      title.textContent = update.title;
+      const date = document.createElement('time');
+      date.dateTime = update.incidentAt;
+      date.textContent = formatImpactDate(update.incidentAt);
+      const description = document.createElement('p');
+      description.textContent = update.description;
+      item.append(date, title, description, renderImpactMetadata(update));
+      timeline.append(item);
+    });
+  }
+
+  function renderDisasterImpactTracker() {
+    const state = $('#impact-tracker-state');
+    const picker = $('#impact-case-picker');
+    const select = $('#impact-case-select');
+    if (!state || !picker || !select) return;
+    const activeCase = disasterImpactCases.find((caseStudy) => caseStudy.id === selectedImpactCaseId) ||
+      disasterImpactCases[0] || null;
+    if (activeCase && selectedImpactCaseId !== activeCase.id) selectedImpactCaseId = activeCase.id;
+    picker.hidden = disasterImpactCases.length < 2;
+    if (disasterImpactCases.length > 1 && select.options.length !== disasterImpactCases.length) {
+      select.replaceChildren();
+      disasterImpactCases.forEach((caseStudy) => {
+        const option = document.createElement('option');
+        option.value = caseStudy.id;
+        option.textContent = caseStudy.title;
+        select.append(option);
+      });
+    }
+    if (activeCase && select.value !== activeCase.id) select.value = activeCase.id;
+    state.hidden = false;
+    state.textContent = disasterImpactCasesFailed
+      ? strings[language].impactUnavailable
+      : activeCase ? '' : strings[language].impactNoCases;
+    renderImpactOverview(activeCase);
+    renderImpactDamage(activeCase);
+    renderImpactGallery(activeCase);
+    renderImpactMap(activeCase);
+    renderImpactTimeline(activeCase);
+  }
+
+  async function loadDisasterImpactCases() {
+    const state = $('#impact-tracker-state');
+    state.textContent = strings[language].impactLoading;
+    try {
+      const response = await fetch('/data/disaster-impact-cases.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Disaster impact data returned HTTP ${response.status}`);
+      const payload = await response.json();
+      if (!payload || !Array.isArray(payload.cases) || payload.cases.some((caseStudy) => !isValidImpactCase(caseStudy))) {
+        throw new Error('Disaster impact data did not match the expected format');
+      }
+      disasterImpactCases = payload.cases;
+      selectedImpactCaseId = disasterImpactCases[0]?.id || '';
+      disasterImpactCasesFailed = false;
+    } catch (error) {
+      disasterImpactCasesFailed = true;
+      console.error('Unable to load disaster impact case studies:', error);
+    }
+    renderDisasterImpactTracker();
   }
 
   function renderCommunityMapMarkers() {
@@ -2521,6 +2979,12 @@
   $('#open-community-dialog').addEventListener('click', () => {
     $('#community-dialog').showModal();
     loadCommunityReports();
+    renderDisasterImpactTracker();
+    window.setTimeout(() => impactMap && impactMap.invalidateSize(), 0);
+  });
+  $('#impact-case-select').addEventListener('change', (event) => {
+    selectedImpactCaseId = event.currentTarget.value;
+    renderDisasterImpactTracker();
   });
   $('#close-community-dialog').addEventListener('click', () => $('#community-dialog').close());
   $('#community-dialog').addEventListener('click', (event) => {
@@ -2594,6 +3058,7 @@
   loadEmergencyContacts();
   loadHospitals();
   loadCommunityReports();
+  loadDisasterImpactCases();
   initializeMap();
   loadDistrictBoundaries();
   checkMonitoring();

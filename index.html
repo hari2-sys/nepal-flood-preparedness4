@@ -137,6 +137,52 @@
         <p id="community-reports-state" class="community-reports-state" role="status" aria-live="polite" data-i18n="reportsLoading">Loading community reports…</p>
         <div id="community-report-list" class="community-report-list"></div>
       </section>
+      <section class="impact-tracker-section" aria-labelledby="impact-tracker-title">
+        <div class="impact-tracker-heading">
+          <div>
+            <p class="eyebrow" data-i18n="impactTrackerEyebrow">DISASTER IMPACT TRACKER</p>
+            <h2 id="impact-tracker-title" data-i18n="impactTrackerTitle">Disaster Impact Tracker</h2>
+            <p class="impact-tracker-intro" data-i18n="impactTrackerIntro">Documented disaster impacts with sources, dates and verification status. Empty sections are placeholders, not evidence that no impact occurred.</p>
+          </div>
+          <label class="impact-case-picker" id="impact-case-picker" hidden>
+            <span data-i18n="impactSelectCase">Disaster case study</span>
+            <select id="impact-case-select"></select>
+          </label>
+        </div>
+        <p id="impact-tracker-state" class="impact-tracker-state" role="status" aria-live="polite" data-i18n="impactLoading">Loading disaster case studies…</p>
+        <div class="impact-tracker-content" id="impact-tracker-content">
+          <article class="impact-case-overview" id="impact-case-overview"></article>
+          <section class="impact-panel" aria-labelledby="impact-damage-title">
+            <div class="impact-panel-heading">
+              <p class="eyebrow" data-i18n="impactDamageEyebrow">DOCUMENTED IMPACT</p>
+              <h3 id="impact-damage-title" data-i18n="impactDamageTitle">Reported damage &amp; affected communities</h3>
+            </div>
+            <div class="impact-damage-grid" id="impact-damage-grid"></div>
+          </section>
+          <section class="impact-panel" aria-labelledby="impact-gallery-title">
+            <div class="impact-panel-heading">
+              <p class="eyebrow" data-i18n="impactGalleryEyebrow">VISUAL RECORD</p>
+              <h3 id="impact-gallery-title" data-i18n="impactGalleryTitle">Photo &amp; video gallery</h3>
+            </div>
+            <div class="impact-media-gallery" id="impact-media-gallery"></div>
+          </section>
+          <section class="impact-panel" aria-labelledby="impact-map-title">
+            <div class="impact-panel-heading">
+              <p class="eyebrow" data-i18n="impactMapEyebrow">AFFECTED LOCATIONS</p>
+              <h3 id="impact-map-title" data-i18n="impactMapTitle">Impact map</h3>
+            </div>
+            <p id="impact-map-state" class="impact-map-state" role="status" aria-live="polite" data-i18n="impactMapWaiting">Map locations will appear only when supplied by a source.</p>
+            <div id="impact-locations-map" role="application" aria-label="Map of sourced disaster impact locations"></div>
+          </section>
+          <section class="impact-panel" aria-labelledby="impact-timeline-title">
+            <div class="impact-panel-heading">
+              <p class="eyebrow" data-i18n="impactTimelineEyebrow">EVENT HISTORY</p>
+              <h3 id="impact-timeline-title" data-i18n="impactTimelineTitle">Timeline of important updates</h3>
+            </div>
+            <ol class="impact-timeline" id="impact-timeline"></ol>
+          </section>
+        </div>
+      </section>
     </dialog>
 
     <main id="home">

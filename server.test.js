@@ -124,6 +124,23 @@ test('community reporting opens below Health Facilities and stays separate from 
   assert.match(html, /id="report-description"/);
   assert.match(html, /id="report-photo"/);
   assert.match(html, /Community reports are not official DHM or BIPAD warnings/);
+  const reportList = html.indexOf('<div id="community-report-list" class="community-report-list"></div>');
+  const impactTracker = html.indexOf('<section class="impact-tracker-section" aria-labelledby="impact-tracker-title">');
+  const dialogEnd = html.indexOf('</dialog>', impactTracker);
+  assert.ok(reportList < impactTracker && impactTracker < dialogEnd);
+  assert.match(html, /id="impact-case-select"/);
+  assert.match(html, /id="impact-damage-grid"/);
+  assert.match(html, /id="impact-media-gallery"/);
+  assert.match(html, /id="impact-locations-map"/);
+  assert.match(html, /id="impact-timeline"/);
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  assert.match(app, /impactNoCases:/);
+  assert.match(app, /impactNoMedia:/);
+});
+
+test('disaster impact tracker starts without fabricated case data', () => {
+  const tracker = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/disaster-impact-cases.json'), 'utf8'));
+  assert.deepEqual(tracker, { cases: [] });
 });
 
 test('community report validation rejects spoofed statuses, unsafe locations and missing locations', () => {
