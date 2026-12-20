@@ -299,7 +299,7 @@ test('rainfall readings require a recent observation timestamp', () => {
   assert.equal(rows[1].current, false);
 });
 
-test('DoR NAVIGATE includes only recent explicit closures without an end time', () => {
+test('DoR NAVIGATE keeps currently closed open-ended reports regardless of closure age', () => {
   const closures = normalizeDorRoadClosures({
     data: [
       {
@@ -347,7 +347,7 @@ test('DoR NAVIGATE includes only recent explicit closures without an end time', 
     ]
   }, now);
 
-  assert.equal(closures.length, 1);
+  assert.equal(closures.length, 2);
   assert.deepEqual(closures[0], {
     id: '1',
     roadName: 'Prithvi Highway',
@@ -357,7 +357,20 @@ test('DoR NAVIGATE includes only recent explicit closures without an end time', 
     reason: 'Flooding',
     reportedAt: '2026-12-18T03:10:00.000Z',
     estimatedEnd: '2026-12-18T06:15:00.000Z',
-    status: 'closed'
+    status: 'closed',
+    closureStartedAt: '2026-12-18T03:10:00.000Z'
+  });
+  assert.deepEqual(closures[1], {
+    id: '5',
+    roadName: 'Stale report',
+    roadReference: '',
+    location: '',
+    district: '',
+    reason: '',
+    reportedAt: '2026-12-15T03:05:00.000Z',
+    estimatedEnd: null,
+    status: 'closed',
+    closureStartedAt: '2026-12-15T03:05:00.000Z'
   });
 });
 
@@ -366,7 +379,7 @@ test('DoR NAVIGATE rejects malformed closure feeds and never treats an empty fee
   assert.deepEqual(normalizeDorRoadClosures({ data: [] }, now), []);
 });
 
-test('DoR NAVIGATE excludes old CLOSED records instead of presenting them as current', () => {
+test('DoR NAVIGATE retains a currently CLOSED report whose closure started in September', () => {
   const closures = normalizeDorRoadClosures({
     data: [{
       id: '934',
@@ -381,7 +394,10 @@ test('DoR NAVIGATE excludes old CLOSED records instead of presenting them as cur
     }]
   }, now);
 
-  assert.deepEqual(closures, []);
+  assert.equal(closures.length, 1);
+  assert.equal(closures[0].roadName, 'Bagmati River - Tikabhairab');
+  assert.equal(closures[0].reportedAt, '2026-09-26T22:15:00.000Z');
+  assert.equal(closures[0].closureStartedAt, '2026-09-26T22:15:00.000Z');
 });
 
 test('DoR NAVIGATE accepts unset end-date sentinels and uses the latest report timestamp', () => {
@@ -408,6 +424,7 @@ test('DoR NAVIGATE accepts unset end-date sentinels and uses the latest report t
   assert.equal(closures.length, 1);
   assert.equal(closures[0].id, '1');
   assert.equal(closures[0].reportedAt, '2026-12-18T03:10:00.000Z');
+  assert.equal(closures[0].closureStartedAt, '2026-12-10T03:10:00.000Z');
 });
 
 test('DoR NAVIGATE parses date-only timestamps as Nepal-local dates', () => {
@@ -541,14 +558,14 @@ test('road feed prefers valid NAVIGATE responses and falls back to BIPAD on NAVI
   assert.equal(emptyNavigate.source, 'Department of Roads NAVIGATE');
   assert.deepEqual(emptyNavigate.closures, []);
 
-  const fresherBipad = await getDorRoadClosures(async (url) => {
+  const fallbackToBipad = await getDorRoadClosures(async (url) => {
     if (url.includes('navigate.dor.gov.np')) {
       return {
         data: [{
           id: 'old',
           closure_type: 'CLOSED',
           date_roadblock_start: '2026-12-10 08:55:00',
-          date_roadblock_end: null,
+          date_roadblock_end: '2026-12-11 08:55:00',
           road_name: 'Old NAVIGATE record'
         }]
       };
@@ -563,8 +580,28 @@ test('road feed prefers valid NAVIGATE responses and falls back to BIPAD on NAVI
       }]
     };
   });
-  assert.equal(fresherBipad.source, 'BIPAD Portal highway (NAVIGATE fallback)');
-  assert.equal(fresherBipad.closures[0].roadName, 'Current BIPAD record');
+  assert.equal(fallbackToBipad.source, 'BIPAD Portal highway (NAVIGATE fallback)');
+  assert.equal(fallbackToBipad.closures[0].roadName, 'Current BIPAD record');
+
+  const activeNavigateRequests = [];
+  const activeNavigate = await getDorRoadClosures(async (url) => {
+    activeNavigateRequests.push(url);
+    return {
+      data: [{
+        id: '934',
+        date_created: '2026-09-27',
+        date_roadblock_start: '2026-09-27 04:00:00',
+        date_roadblock_end: null,
+        road_name: 'Bagmati River - Tikabhairab',
+        closure_type: 'CLOSED'
+      }]
+    };
+  });
+  assert.deepEqual(activeNavigateRequests, [
+    'https://navigate.dor.gov.np/api/Map_data_api/getRoadClosureMapData'
+  ]);
+  assert.equal(activeNavigate.source, 'Department of Roads NAVIGATE');
+  assert.equal(activeNavigate.closures[0].closureStartedAt, '2026-09-26T22:15:00.000Z');
 });
 
 test('DHM gauge catalogue rainfall observations use latest_observation', () => {

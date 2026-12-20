@@ -649,7 +649,7 @@ function normalizeRainfallStations(payload, now = Date.now()) {
   });
 }
 
-function normalizeDorRoadClosures(payload, now = Date.now()) {
+function normalizeDorRoadClosures(payload, now = Date.now(), maxAgeMs = Infinity) {
   if (!payload || !Array.isArray(payload.data)) {
     throw new Error('DOR road-closure response did not contain a data list');
   }
@@ -671,7 +671,8 @@ function normalizeDorRoadClosures(payload, now = Date.now()) {
       dateOrNullNepalTime(record.date_created)
     ].filter(Boolean).sort((left, right) => Date.parse(right) - Date.parse(left))[0] || null;
     const age = reportedAt ? now - Date.parse(reportedAt) : Infinity;
-    if (age < 0 || age > MAX_ROAD_CLOSURE_AGE_MS || !reportedAt) return [];
+    if (age < 0 || age > maxAgeMs || !reportedAt) return [];
+    const closureStartedAt = dateOrNullNepalTime(record.date_roadblock_start);
 
     const roadName = textValue(record.road_name);
     const location = textValue(record.location);
@@ -690,7 +691,8 @@ function normalizeDorRoadClosures(payload, now = Date.now()) {
       reason: textValue(record.closure_reason),
       reportedAt,
       estimatedEnd,
-      status: 'closed'
+      status: 'closed',
+      ...(closureStartedAt ? { closureStartedAt } : {})
     }];
   }).sort((left, right) => Date.parse(right.reportedAt) - Date.parse(left.reportedAt));
 }
@@ -726,7 +728,7 @@ function normalizeBipadRoadClosures(payload, now = Date.now()) {
       closure_reason: record.closureReason ?? record.closure_reason
     };
   });
-  return normalizeDorRoadClosures({ data: normalized }, now).map((closure) => {
+  return normalizeDorRoadClosures({ data: normalized }, now, MAX_ROAD_CLOSURE_AGE_MS).map((closure) => {
     const record = recordsById.get(closure.id);
     const sourceUpdatedAt = dateOrNullNepalTime(record?.modifiedOn ?? record?.modified_on);
     const closureStartedAt = dateOrNullNepalTime(
@@ -933,7 +935,6 @@ async function getDorRoadClosures(fetchJson = fetchOfficialJson) {
       source: 'Department of Roads NAVIGATE',
       sourceUrl: DOR_ROAD_CLOSURES_URL,
       generatedAt: new Date().toISOString(),
-      freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
       closures
     };
     if (closures.length) return navigateResult;
@@ -949,7 +950,6 @@ async function getDorRoadClosures(fetchJson = fetchOfficialJson) {
       source: 'BIPAD Portal highway (NAVIGATE fallback)',
       sourceUrl: bipadUrl,
       generatedAt: new Date().toISOString(),
-      freshnessLimitHours: MAX_ROAD_CLOSURE_AGE_MS / (60 * 60 * 1000),
       closures
     };
     if (closures.length || !navigateResult) return bipadResult;
